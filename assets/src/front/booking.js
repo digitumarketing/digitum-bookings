@@ -1462,6 +1462,8 @@
 			if ( ! out || cfg.onRequest ) {
 				return;
 			}
+			// A request still on its way is for older choices: its answer must not replace this estimate.
+			++state.seq;
 			const guess = estimate();
 			if ( null !== guess ) {
 				out.textContent = fmt( guess );

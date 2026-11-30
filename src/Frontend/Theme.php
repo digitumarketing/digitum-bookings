@@ -97,7 +97,7 @@ final class Theme {
 			if ( str_starts_with( $value, 'var:' ) ) {
 				$value = 'var(--wp--' . str_replace( '|', '--', substr( $value, 4 ) ) . ')';
 			}
-			if ( '' !== $value && ! preg_match( '/[;{}<>\\]/', $value ) ) {
+			if ( '' !== $value && false === strpbrk( $value, ';{}<>\\' ) ) {
 				$vars[] = $var . ':' . $value;
 			}
 		}
