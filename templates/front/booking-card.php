@@ -3,6 +3,10 @@
  * Booking card. Override in a theme at digitum-bookings/front/booking-card.php
  * (keep the data-dgb-* attributes and field names: the script relies on them).
  *
+ * $view['title_tag'] (0.9.9) is the HTML tag of the title: `p` by default, or what the widget, the shortcode's
+ * `title_tag` or the `dgb_title_tag` filter (context `card`) chose (p, div, span, h2–h6). Keep the title's id: the
+ * section and the modal are labelled by it.
+ *
  * @package Digitum\Bookings
  *
  * @var array $view See BookingCard::view().
@@ -12,6 +16,8 @@ defined( 'ABSPATH' ) || exit;
 
 $dgb_id      = $view['id'];
 $dgb_enquiry = $view['on_request'];
+// Title tag: p unless the widget, shortcode or the dgb_title_tag filter chose another allowed tag.
+$dgb_title_tag = in_array( $view['title_tag'] ?? 'p', \Digitum\Bookings\Frontend\Template::TITLE_TAGS, true ) ? $view['title_tag'] : 'p';
 // Vehicle and car tours: the number of vehicles or cars. Otherwise Persons, and Children when the tour takes them.
 if ( in_array( $view['mode'], array( 'per_vehicle', 'per_group' ), true ) ) {
 	$dgb_steps = array( 'units' => array( $view['quantity'], 1, 1, '' ) );
@@ -25,7 +31,7 @@ if ( in_array( $view['mode'], array( 'per_vehicle', 'per_group' ), true ) ) {
 <section class="dgb-w dgb-bc<?php echo $view['sticky'] ? ' is-sticky' : ''; ?>" id="<?php echo esc_attr( $dgb_id ); ?>" data-dgb-card aria-labelledby="<?php echo esc_attr( $dgb_id ); ?>-title">
 	<script type="application/json" data-dgb-card-config><?php echo wp_json_encode( $view['script'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ); ?></script>
 	<div class="dgb-bc-head">
-		<h2 class="dgb-bc-title" id="<?php echo esc_attr( $dgb_id ); ?>-title"><?php echo esc_html( $view['title'] ); ?></h2>
+		<<?php echo esc_html( $dgb_title_tag ); ?> class="dgb-bc-title" id="<?php echo esc_attr( $dgb_id ); ?>-title"><?php echo esc_html( $view['title'] ); ?></<?php echo esc_html( $dgb_title_tag ); ?>>
 		<?php if ( $view['arrival'] && ! $dgb_enquiry ) : ?>
 			<span class="dgb-bc-badge"><?php esc_html_e( 'Pay on arrival', 'digitum-bookings' ); ?></span>
 		<?php endif; ?>

@@ -47,6 +47,10 @@ if ( isset( $_COOKIE['dgb_test_locale'] ) && 'ar' === $_COOKIE['dgb_test_locale'
 		0
 	);
 }
+// Widget title tags (0.9.9): cookie dgb_test_title_tag = h3 (or any value) goes through the dgb_title_tag filter.
+if ( isset( $_COOKIE['dgb_test_title_tag'] ) ) {
+	add_filter( 'dgb_title_tag', static fn() => (string) $_COOKIE['dgb_test_title_tag'] );
+}
 // Booking form in a modal (v0.9): cookie dgb_test_modal = 1.
 if ( isset( $_COOKIE['dgb_test_modal'] ) || isset( $_COOKIE['dgb_test_card'] ) ) {
 	add_filter(

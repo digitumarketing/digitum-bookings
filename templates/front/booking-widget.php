@@ -3,6 +3,10 @@
  * Booking widget. Override in a theme at digitum-bookings/front/booking-widget.php
  * (keep the data-dgb-* attributes and field names: the script relies on them).
  *
+ * $view['title_tag'] (0.9.9) is the HTML tag of the title: `p` by default, or what the widget, the shortcode's
+ * `title_tag` or the `dgb_title_tag` filter (context `widget`) chose (p, div, span, h2–h6). Keep the title's id: the
+ * section and the modal are labelled by it.
+ *
  * @package Digitum\Bookings
  *
  * @var array $view See Widget::view().
@@ -12,8 +16,10 @@ defined( 'ABSPATH' ) || exit;
 
 $dgb_id      = $view['id'];
 $dgb_enquiry = $view['on_request'];
-$dgb_guests  = $view['guests'] ?? null;
-$dgb_seats   = $dgb_guests ? $dgb_guests->unit_seats : 0;
+// Title tag: p unless the widget, shortcode or the dgb_title_tag filter chose another allowed tag.
+$dgb_title_tag = in_array( $view['title_tag'] ?? 'p', \Digitum\Bookings\Frontend\Template::TITLE_TAGS, true ) ? $view['title_tag'] : 'p';
+$dgb_guests    = $view['guests'] ?? null;
+$dgb_seats     = $dgb_guests ? $dgb_guests->unit_seats : 0;
 // Persons, then Children only when the tour takes them (no infants). On vehicle and car tours both share the seats.
 $dgb_counts = array(
 	/* translators: %d: minimum age. */
@@ -72,7 +78,8 @@ $dgb_classes = 'dgb-w' . ( 'inline' !== $dgb_display ? ' is-modal' : '' ) . ( 'h
 
 	<div class="dgb-panel" id="<?php echo esc_attr( $dgb_id ); ?>-panel" data-dgb-panel>
 		<div class="dgb-head">
-			<h2 class="dgb-title" id="<?php echo esc_attr( $dgb_id ); ?>-title" tabindex="-1"><?php echo $dgb_enquiry ? esc_html__( 'Request a quote', 'digitum-bookings' ) : esc_html( $view['heading'] ?? __( 'Book this tour', 'digitum-bookings' ) ); ?></h2>
+			<?php // The title labels the form (aria-labelledby of the section and the modal); it is not a page heading. ?>
+			<<?php echo esc_html( $dgb_title_tag ); ?> class="dgb-title" id="<?php echo esc_attr( $dgb_id ); ?>-title" tabindex="-1"><?php echo $dgb_enquiry ? esc_html__( 'Request a quote', 'digitum-bookings' ) : esc_html( $view['heading'] ?? __( 'Book this tour', 'digitum-bookings' ) ); ?></<?php echo esc_html( $dgb_title_tag ); ?>>
 			<p class="dgb-from">
 				<?php if ( '' !== $view['from'] && ! $dgb_enquiry ) : ?>
 					<?php esc_html_e( 'From', 'digitum-bookings' ); ?> <strong><?php echo esc_html( $view['from'] ); ?></strong><?php echo $view['from_second'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in SecondCurrency::html(). ?> <?php echo esc_html( $view['basis'] ); ?>

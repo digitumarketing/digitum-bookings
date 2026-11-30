@@ -42,14 +42,15 @@ final class Placement {
 	public function shortcode( $atts ): string {
 		$atts = shortcode_atts(
 			array(
-				'product' => '',
-				'display' => '',
+				'product'   => '',
+				'display'   => '',
+				'title_tag' => '',
 			),
 			is_array( $atts ) ? $atts : array(),
 			'dgb_booking'
 		);
 		$id   = '' !== $atts['product'] ? absint( $atts['product'] ) : get_the_ID();
-		return $this->widget->render( (int) $id, sanitize_key( $atts['display'] ) );
+		return $this->widget->render( (int) $id, sanitize_key( $atts['display'] ), sanitize_key( $atts['title_tag'] ) );
 	}
 
 	/**

@@ -51,6 +51,18 @@ $dgb_plugin = 'digitum-bookings/digitum-bookings.php';
 
 $dgb_out    = array();
 
+// Widget titles (0.9.9): a dgb_title_tag filter by context, and a theme override of a template, for any step.
+if ( isset( $dgb_args['title_filter'] ) ) {
+	$dgb_title_filter = (array) $dgb_args['title_filter'];
+	add_filter( 'dgb_title_tag', static fn( $tag, $context ) => $dgb_title_filter[ $context ] ?? $tag, 10, 2 );
+}
+if ( isset( $dgb_args['theme_template'] ) ) {
+	$dgb_theme_file = get_stylesheet_directory() . '/digitum-bookings/front/' . basename( (string) $dgb_args['theme_template']['name'] ) . '.php';
+	wp_mkdir_p( dirname( $dgb_theme_file ) );
+	copy( (string) $dgb_args['theme_template']['from'], $dgb_theme_file );
+	register_shutdown_function( static fn() => wp_delete_file( $dgb_theme_file ) );
+}
+
 switch ( $dgb_action ) {
 	case 'setup_zones':
 		update_option( 'timezone_string', 'Asia/Tbilisi' );

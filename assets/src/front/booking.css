@@ -47,10 +47,19 @@
 	border-bottom: 1px solid var(--dgb-line);
 }
 
-.dgb-title {
+/* Titles are labels (`p` by default, 0.9.9): everything a heading used to give them is set here, so they look the
+   same with any tag. The font is the site's heading font (Elementor's primary typography when there is one). */
+.dgb-w .dgb-title {
 	margin: 0 0 2px;
+	padding: 0;
+	color: var(--dgb-ink);
+	font-family: var(--e-global-typography-primary-font-family, inherit);
 	font-size: 1.25rem;
+	font-style: normal;
+	font-weight: var(--e-global-typography-primary-font-weight, 400);
+	letter-spacing: -0.005em;
 	line-height: 1.25;
+	text-transform: none;
 }
 
 .dgb-title:focus,
@@ -1290,7 +1299,11 @@ html.dgb-lock body {
 
 .dgb-w .dgb-bc-title {
 	margin: 0;
+	padding: 0;
 	color: var(--dgb-ink);
+	font-family: var(--e-global-typography-primary-font-family, inherit);
+	font-style: normal;
+	text-transform: none;
 	font-size: 1.35em;
 	font-weight: 700;
 	letter-spacing: -0.01em;

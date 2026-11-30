@@ -2132,6 +2132,61 @@ if ( scenario( 'R' ) ) {
 	check( array( 200, 200, 200, 200, 200 ) === step( $site, 'quote_limit', array( 'limit' => 300, 'count' => 5, 'product' => $buggy['id'], 'ip' => '10.9.8.201' ) )['result'], 'default quote limit: rapid clicks are answered' );
 }
 
+if ( scenario( 'S' ) ) {
+	echo "\nScenario S: widget titles are labels, not page headings (0.9.9)\n";
+	$site = make_site( 'v099-titles' );
+	step( $site, 'install' );
+	step( $site, 'activate' );
+	copy( __DIR__ . '/fake-elementor.php', "{$site}/wp-content/mu-plugins/fake-elementor.php" );
+	mkdir( "{$site}/wp-content/mu-plugins/fake-elementor" );
+	copy( __DIR__ . '/fake-elementor/classes.php', "{$site}/wp-content/mu-plugins/fake-elementor/classes.php" );
+	$demo     = step( $site, 'demo_setup' );
+	$plugin_h = static fn( string $html ) => preg_match_all( '#<h[1-6][^>]*class="[^"]*dgb-#', $html );
+	$page     = static fn( string $tour, array $extra = array() ) => step( $site, 'tour_parts', $extra + array( 'post' => $demo['tours'][ $tour ]['id'], 'content' => '[dgb_booking_card]' ) );
+
+	// A tour page with a booking card and the hidden booking widget (modal) in the footer.
+	foreach ( array( 'buggy' => 'Book this', 'newyear' => 'Request a quote' ) as $tour => $words ) {
+		$p    = $page( $tour );
+		$html = $p['html'] . $p['footer'];
+		check( 0 === $plugin_h( $html ) && 0 === substr_count( $html, '<h2' ), "{$tour}: no h2 (or other heading) from the plugin on the tour page" );
+		check( (bool) preg_match( '#<p class="dgb-bc-title" id="dgb-card-\d+-title">#', $html ) && (bool) preg_match( '#<p class="dgb-title" id="dgb-\d+-title" tabindex="-1">' . ( 'newyear' === $tour ? 'Request a quote' : '' ) . '#', $html ), "{$tour}: card and form titles are <p> with their ids (and tabindex on the form title)" );
+		check( (bool) preg_match( '#aria-labelledby="dgb-card-\d+-title"#', $html ) && (bool) preg_match( '#<section [^>]*id="dgb-\d+"[^>]*aria-labelledby="dgb-\d+-title"#', $html ), "{$tour}: the card and the form are still labelled by their titles" );
+	}
+
+	// Shortcode attribute, invalid value, filter by context.
+	$id  = $demo['tours']['buggy']['id'];
+	$sc  = static fn( string $code, array $extra = array() ) => step( $site, 'outputs', $extra + array( 'post' => $id, 'shortcodes' => array( 'x' => $code ) ) )['shortcodes']['x'];
+	check( str_contains( $sc( '[dgb_booking display="inline" title_tag="h3"]' ), '<h3 class="dgb-title"' ) && str_contains( $sc( '[dgb_booking_card title_tag="h4"]' ), '<h4 class="dgb-bc-title"' ), 'shortcodes: title_tag="h3" / "h4" give that heading' );
+	check( str_contains( $sc( '[dgb_booking display="inline" title_tag="marquee"]' ), '<p class="dgb-title"' ) && str_contains( $sc( '[dgb_booking_card title_tag="h1"]' ), '<p class="dgb-bc-title"' ), 'shortcodes: a tag outside the list (marquee, h1) falls back to p' );
+	check( str_contains( $sc( '[dgb_booking display="inline"]', array( 'title_filter' => array( 'widget' => 'h3' ) ) ), '<h3 class="dgb-title"' ) && str_contains( $sc( '[dgb_booking_card]', array( 'title_filter' => array( 'widget' => 'h3' ) ) ), '<p class="dgb-bc-title"' ), 'dgb_title_tag filter: context widget changes the form title only' );
+	check( str_contains( $sc( '[dgb_booking_card]', array( 'title_filter' => array( 'card' => 'div' ) ) ), '<div class="dgb-bc-title"' ) && str_contains( $sc( '[dgb_booking_card]', array( 'title_filter' => array( 'card' => 'script' ) ) ), '<p class="dgb-bc-title"' ), 'dgb_title_tag filter: context card; an invalid filtered tag falls back to p' );
+	$p = $page( 'newyear', array( 'title_filter' => array( 'widget' => 'h2', 'card' => 'h2' ) ) );
+	check( str_contains( $p['html'] . $p['footer'], '<h2 class="dgb-title"' ) && str_contains( $p['html'], '<h2 class="dgb-bc-title"' ), 'enquiry tour: a site that wants headings gets them through the filter' );
+
+	// Elementor: Title HTML tag control.
+	step( $site, 'set_option', array( 'name' => 'dgb_fake_elementor', 'value' => 1 ) );
+	$el = step(
+		$site,
+		'elementor',
+		array(
+			'post'   => $id,
+			'render' => array(
+				'form'    => array( 'dgb_booking', array( 'display' => 'inline', 'title_tag' => 'h3' ) ),
+				'card'    => array( 'dgb_booking_card', array( 'title_tag' => 'h3' ) ),
+				'invalid' => array( 'dgb_booking_card', array( 'title_tag' => 'blink' ) ),
+			),
+		)
+	);
+	check( str_contains( (string) $el['html']['form'], '<h3 class="dgb-title"' ) && str_contains( (string) $el['html']['card'], '<h3 class="dgb-bc-title"' ) && str_contains( (string) $el['html']['invalid'], '<p class="dgb-bc-title"' ), 'Elementor: Title HTML tag h3 gives h3 (form and card); an invalid value gives p' );
+	$el = step( $site, 'elementor', array( 'post' => $id, 'render' => array( 'card' => array( 'dgb_booking_card', array() ) ) ) );
+	check( str_contains( (string) $el['html']['card'], '<p class="dgb-bc-title"' ), 'Elementor: without the control set the card title is p' );
+
+	// A theme override of booking-widget.php made for 0.9.8 (with its h2) still renders.
+	$html = $sc( '[dgb_booking display="inline"]', array( 'theme_template' => array( 'name' => 'booking-widget', 'from' => __DIR__ . '/fixtures/booking-widget-0.9.8.php' ) ) );
+	check( str_contains( $html, 'THEME OVERRIDE 0.9.8' ) && str_contains( $html, 'data-dgb-form' ) && str_contains( $html, '<h2 class="dgb-title"' ), 'a theme override of booking-widget.php still renders (it keeps its own markup)' );
+	check( ! str_contains( $sc( '[dgb_booking display="inline"]' ), 'THEME OVERRIDE' ), 'without the override the plugin template is back' );
+}
+
 /* -------------------------------------------------------------------- */
 $stripe_mock = getenv( 'DGB_STRIPE_MOCK' ) ?: '';
 if ( '' !== $stripe_mock && scenario( 'G' ) ) {

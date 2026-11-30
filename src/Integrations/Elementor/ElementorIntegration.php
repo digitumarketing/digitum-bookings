@@ -105,9 +105,10 @@ final class ElementorIntegration {
 	 *
 	 * @param int    $product_id Tour post ID.
 	 * @param string $display    inline, teaser, hidden or '' (site setting).
+	 * @param string $title_tag  HTML tag of the title (p by default).
 	 */
-	public static function render( int $product_id, string $display = '' ): string {
-		return self::$widget ? self::$widget->render( $product_id, $display ) : '';
+	public static function render( int $product_id, string $display = '', string $title_tag = '' ): string {
+		return self::$widget ? self::$widget->render( $product_id, $display, $title_tag ) : '';
 	}
 
 	/**

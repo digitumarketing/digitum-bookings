@@ -92,8 +92,9 @@ final class Widget {
 	 *
 	 * @param int    $product_id Tour post ID.
 	 * @param string $display    inline, teaser or hidden; '' follows the setting.
+	 * @param string $title_tag  HTML tag of the title ('' = p; see Template::title_tag()).
 	 */
-	public function render( int $product_id, string $display = '' ): string {
+	public function render( int $product_id, string $display = '', string $title_tag = '' ): string {
 		$post = get_post( $product_id );
 		if ( ! $post || ! $this->product_type->is_product( $post ) || isset( self::$rendered[ $product_id ] ) ) {
 			return '';
@@ -128,6 +129,7 @@ final class Widget {
 		$view['display']         = $this->display( $display );
 		$view['modal']           = 'inline' !== $view['display'];
 		$view['script']['modal'] = $view['modal'];
+		$view['title_tag']       = Template::title_tag( $title_tag, 'widget', $view );
 		return $this->assets->late_styles() . Template::render( 'front/booking-widget', $view ) . self::credit();
 	}
 
