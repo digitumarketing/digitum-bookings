@@ -1015,7 +1015,7 @@ final class TourOutputs {
 			return $html;
 		}
 		self::$styled = true;
-		return '<style id="dgb-outputs-css">' . self::css() . Theme::css( $this->settings ) . '</style>' . $html;
+		return '<style id="dgb-outputs-css">' . self::css() . Theme::heading_css() . Theme::css( $this->settings ) . '</style>' . $html;
 	}
 
 	/**

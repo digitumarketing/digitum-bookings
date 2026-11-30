@@ -67,6 +67,44 @@ final class Theme {
 	}
 
 	/**
+	 * The theme's heading typography as variables for the widget titles (0.9.9): titles are no longer headings, so
+	 * the font, weight and letter spacing a theme gives to `h2` (block themes: theme.json, `elements.h2`, else
+	 * `elements.heading`) come through `--dgb-heading-font`, `--dgb-heading-weight` and `--dgb-heading-spacing`.
+	 * Elementor's primary typography, when present, takes precedence in the stylesheet. '' for classic themes
+	 * without such styles.
+	 */
+	public static function heading_css(): string {
+		if ( ! function_exists( 'wp_get_global_styles' ) ) {
+			return '';
+		}
+		$vars = array();
+		foreach (
+			array(
+				'fontFamily'    => '--dgb-heading-font',
+				'fontWeight'    => '--dgb-heading-weight',
+				'letterSpacing' => '--dgb-heading-spacing',
+			) as $property => $var
+		) {
+			$value = '';
+			foreach ( array( 'h2', 'heading' ) as $element ) {
+				$found = wp_get_global_styles( array( 'elements', $element, 'typography', $property ) );
+				if ( is_string( $found ) && '' !== trim( $found ) ) {
+					$value = trim( $found );
+					break;
+				}
+			}
+			// "var:preset|font-family|manrope" → var(--wp--preset--font-family--manrope).
+			if ( str_starts_with( $value, 'var:' ) ) {
+				$value = 'var(--wp--' . str_replace( '|', '--', substr( $value, 4 ) ) . ')';
+			}
+			if ( '' !== $value && ! preg_match( '/[;{}<>\\]/', $value ) ) {
+				$vars[] = $var . ':' . $value;
+			}
+		}
+		return array() === $vars ? '' : '.dgb-w,.dgb-o{' . implode( ';', $vars ) . '}';
+	}
+
+	/**
 	 * A font-family value without anything that could end the CSS rule.
 	 *
 	 * @param string $value Typed value, e.g. "Inter", sans-serif.

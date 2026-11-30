@@ -12,15 +12,27 @@ const cookies = ( page: Page, values: Record< string, string > ) => page.context
 const HEADINGS = 'h1, h2, h3, h4, h5, h6';
 const pluginHeadings = /<h[1-6][^>]*class="[^"]*dgb-/g;
 
-// Computed look of the titles in 0.9.8 (they were h2) on the test theme: size | weight | line height | margins | colour | letter spacing.
+// Size, line height, margins and colour as in 0.9.8 (set by the plugin); card weight and spacing are the card's own.
 const LOOK = {
-	card: '20.25px | 700 | 25.3125px | 0px | 0px | rgb(28, 25, 23) | -0.2025px | none',
-	modal: '20px | 400 | 25px | 0px | 2px | rgb(28, 25, 23) | -0.1px | none',
+	card: /^20\.25px \| 700 \| 25\.3125px \| 0px \| 0px \| rgb\(28, 25, 23\) \| -0\.2025px \| none$/,
+	modal: /^20px \| \d+ \| 25px \| 0px \| 2px \| rgb\(28, 25, 23\) \| .+ \| none$/,
 };
 const look = ( page: Page, selector: string ) =>
 	page.locator( selector ).first().evaluate( ( n ) => {
 		const c = getComputedStyle( n );
-		return [ c.fontSize, c.fontWeight, c.lineHeight, c.marginTop, c.marginBottom, c.color, c.letterSpacing, c.textTransform ].join( ' | ' ) + ' @ ' + c.fontFamily;
+		return [ c.fontSize, c.fontWeight, c.lineHeight, c.marginTop, c.marginBottom, c.color, c.letterSpacing, c.textTransform ].join( ' | ' );
+	} );
+// What the theme gives an h2 in the title's place (font, weight, letter spacing): the titles were h2 in 0.9.8.
+const asHeading = ( page: Page, selector: string ) =>
+	page.locator( selector ).first().evaluate( ( n ) => {
+		const h = document.createElement( 'h2' );
+		h.textContent = 'x';
+		n.parentElement!.appendChild( h );
+		const a = getComputedStyle( n );
+		const b = getComputedStyle( h );
+		const out = { title: [ a.fontFamily, a.fontWeight, a.letterSpacing ], heading: [ b.fontFamily, b.fontWeight, b.letterSpacing ] };
+		h.remove();
+		return out;
 	} );
 
 test.describe( 'widget titles', () => {
@@ -43,7 +55,9 @@ test.describe( 'widget titles', () => {
 				const card = page.locator( '[data-dgb-card]' );
 				await expect( card.locator( '.dgb-bc-title' ) ).toHaveText( 'newyear' === tour ? 'Book this tour' : 'Book this buggy' );
 				await expect( page.locator( `[data-dgb-card] :is(${ HEADINGS }), [data-dgb-widget] :is(${ HEADINGS })` ) ).toHaveCount( 0 );
-				expect( await look( page, '.dgb-bc-title' ) ).toMatch( new RegExp( '^' + LOOK.card.replace( /[()|.]/g, '\\$&' ) + ' @ .*Manrope' ) );
+				expect( await look( page, '.dgb-bc-title' ) ).toMatch( LOOK.card );
+				const cardFont = await asHeading( page, '.dgb-bc-title' );
+				expect( cardFont.title[ 0 ] ).toBe( cardFont.heading[ 0 ] );
 
 				// The modal: focus moves to its title and the dialog is named by it.
 				await card.locator( '[data-dgb-card-book]' ).click();
@@ -56,7 +70,9 @@ test.describe( 'widget titles', () => {
 				await expect( page.locator( `#${ labelledBy }` ) ).toHaveText( ( await title.textContent() ) || 'x' );
 				await expect( dialog ).toHaveAccessibleName( ( await title.textContent() ) || 'x' );
 				await expect( page.locator( `.dgb-portal :is(${ HEADINGS })` ) ).toHaveCount( 0 );
-				expect( await look( page, '.dgb-portal.is-modal-open .dgb-title' ) ).toMatch( new RegExp( '^' + LOOK.modal.replace( /[()|.]/g, '\\$&' ) + ' @ .*Manrope' ) );
+				expect( await look( page, '.dgb-portal.is-modal-open .dgb-title' ) ).toMatch( LOOK.modal );
+				const modalFont = await asHeading( page, '.dgb-portal.is-modal-open .dgb-title' );
+				expect( modalFont.title ).toEqual( modalFont.heading );
 			} );
 		}
 
@@ -67,7 +83,7 @@ test.describe( 'widget titles', () => {
 			await expect( page.locator( 'h3.dgb-bc-title' ) ).toHaveText( 'Book this tour' );
 			await expect( page.locator( 'h3.dgb-title' ) ).toHaveCount( 1 );
 			// Same look as a heading.
-			expect( await look( page, '.dgb-bc-title' ) ).toMatch( new RegExp( '^' + LOOK.card.replace( /[()|.]/g, '\\$&' ) ) );
+			expect( await look( page, '.dgb-bc-title' ) ).toMatch( LOOK.card );
 
 			await cookies( page, { dgb_test_title_tag: 'marquee' } );
 			await page.goto( path( tours.newyear.url ) );

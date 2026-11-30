@@ -53,11 +53,11 @@
 	margin: 0 0 2px;
 	padding: 0;
 	color: var(--dgb-ink);
-	font-family: var(--e-global-typography-primary-font-family, inherit);
+	font-family: var(--e-global-typography-primary-font-family, var(--dgb-heading-font, inherit));
 	font-size: 1.25rem;
 	font-style: normal;
-	font-weight: var(--e-global-typography-primary-font-weight, 400);
-	letter-spacing: -0.005em;
+	font-weight: var(--e-global-typography-primary-font-weight, var(--dgb-heading-weight, 700));
+	letter-spacing: var(--dgb-heading-spacing, normal);
 	line-height: 1.25;
 	text-transform: none;
 }
@@ -1301,7 +1301,7 @@ html.dgb-lock body {
 	margin: 0;
 	padding: 0;
 	color: var(--dgb-ink);
-	font-family: var(--e-global-typography-primary-font-family, inherit);
+	font-family: var(--e-global-typography-primary-font-family, var(--dgb-heading-font, inherit));
 	font-style: normal;
 	text-transform: none;
 	font-size: 1.35em;

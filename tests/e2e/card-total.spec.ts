@@ -63,6 +63,8 @@ test.describe( 'booking card total', () => {
 			await page.setViewportSize( { width, height: 900 } );
 			await page.goto( path( tours.buggy.url ) );
 			const card = page.locator( '[data-dgb-card]' );
+			// The script is ready (clicks before it would go nowhere).
+			await expect( card ).toHaveClass( /is-ready/ );
 			const more = card.getByRole( 'button', { name: /^More: Buggies/ } );
 			const less = card.getByRole( 'button', { name: /^Fewer: Buggies/ } );
 			await settled( card, 699 );
@@ -102,6 +104,8 @@ test.describe( 'booking card total', () => {
 			await page.setViewportSize( { width, height: 900 } );
 			await page.goto( path( tours.safari.url ) );
 			const card = page.locator( '[data-dgb-card]' );
+			// The script is ready (clicks before it would go nowhere).
+			await expect( card ).toHaveClass( /is-ready/ );
 			await settled( card, 198 );
 			await card.getByRole( 'button', { name: 'More: Persons' } ).click();
 			await settled( card, 297 );
@@ -126,6 +130,8 @@ test.describe( 'booking card total', () => {
 			await page.setViewportSize( { width, height: 900 } );
 			await page.goto( path( tours.buggy.url ) );
 			const card = page.locator( '[data-dgb-card]' );
+			// The script is ready (clicks before it would go nowhere).
+			await expect( card ).toHaveClass( /is-ready/ );
 			await settled( card, 699 );
 			await page.route( /dgb(\/|%2F)v1(\/|%2F)quote/, ( route ) => route.abort() );
 			await card.getByRole( 'button', { name: /^More: Buggies/ } ).click();
@@ -142,6 +148,8 @@ test.describe( 'booking card total', () => {
 			await page.setViewportSize( { width, height: 900 } );
 			await page.goto( path( tours.group.url ) );
 			const card = page.locator( '[data-dgb-card]' );
+			// The script is ready (clicks before it would go nowhere).
+			await expect( card ).toHaveClass( /is-ready/ );
 			await settled( card, 500 );
 			await expect( card.locator( '[data-dgb-card-hints] .dgb-offer-hint' ) ).toHaveText( 'Add 1 more car to get: 10% off 2 or more cars' );
 			await card.getByRole( 'button', { name: /^More: Cars/ } ).click();
@@ -163,6 +171,8 @@ test.describe( 'booking card total', () => {
 
 			await page.goto( path( tours.pickonly.url ) );
 			const card = page.locator( '[data-dgb-card]' );
+			// The script is ready (clicks before it would go nowhere).
+			await expect( card ).toHaveClass( /is-ready/ );
 			await expect( card.locator( '[data-dgb-card-pickup] option' ) ).toHaveText( [ 'Hotel pickup, North Zone, included', 'Hotel pickup, East Zone, included' ] );
 			await settled( card, 160 );
 			await pickCardDate( card, tomorrow );
