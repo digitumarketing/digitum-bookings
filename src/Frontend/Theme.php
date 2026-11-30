@@ -101,7 +101,7 @@ final class Theme {
 				$vars[] = $var . ':' . $value;
 			}
 		}
-		return array() === $vars ? '' : '.dgb-w,.dgb-o{' . implode( ';', $vars ) . '}';
+		return array() === $vars ? '' : ':where(.dgb-w,.dgb-o){' . implode( ';', $vars ) . '}';
 	}
 
 	/**

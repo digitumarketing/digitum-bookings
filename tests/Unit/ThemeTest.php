@@ -95,7 +95,7 @@ final class ThemeTest extends TestCase {
 		);
 		\Brain\Monkey\Functions\when( 'wp_get_global_styles' )->alias( static fn( $path ) => $styles[ $path[1] ][ $path[3] ] ?? null );
 		$this->assertSame(
-			'.dgb-w,.dgb-o{--dgb-heading-font:var(--wp--preset--font-family--sample-heading);--dgb-heading-weight:400}',
+			':where(.dgb-w,.dgb-o){--dgb-heading-font:var(--wp--preset--font-family--sample-heading);--dgb-heading-weight:400}',
 			Theme::heading_css(),
 			'h2 first, then heading; preset references become CSS variables; a value that could end the rule is dropped.'
 		);
