@@ -33,7 +33,7 @@ Cards, hub pages and tour templates can show the same prices and details as the 
 | Facts as chips for a hero: duration range, seats, driver age, licence, pickup (no rating chip). On a dark background set the chip colours in the widget's Style › Chips (text, border, background, typography, padding, minimum height) | `[dgb_tour_facts id="123" style="chips" fields="duration,seats,age,licence,pickup"]` | “Tour facts” block and Elementor widget, Style: Chips |
 | Facts as tiles with icons (“Key facts”): one tile per fact with a value, 3 columns on computers and 2 on phones, the meeting point linked to its map, sessions on a full row | `[dgb_tour_facts id="123" style="cards" fields="duration,basis,capacity,age,licence,pickup,meeting_point,sessions"]` | “Tour facts” block and Elementor widget, Style: Cards (Style › Cards: columns, gap, tile, icon, label and value colours, typography) |
 | Gallery: a large image and four smaller ones (swipe row on phones, lightbox on click) | `[dgb_gallery id="123"]` | “Tour gallery” block and Elementor widget |
-| Booking card for a sidebar (below) | `[dgb_booking_card id="123" title="" sticky="1" whatsapp="1" trust1="" trust2="" trust3=""]` | “Booking card” block and Elementor widget |
+| Booking card for a sidebar (below) | `[dgb_booking_card id="123" title="" title_tag="p" sticky="1" whatsapp="1" trust1="" trust2="" trust3=""]` | “Booking card” block and Elementor widget |
 
 Elementor also has dynamic tags for single values: minimum age, seats or guests per car, pickup policy, meeting point name, meeting point map link (for buttons) and the next pickup window. A small stylesheet (under 1 KB) is added once per page; it follows the widget colours of Settings › Branding.
 
@@ -52,6 +52,8 @@ What a tour's vehicle or car is called comes from **Booking settings › Pricing
 The **Tour gallery** box on the tour edit screen holds up to 5 images in order (the first is the large one) with a caption each; the alt text comes from the Media Library. Without images the featured image is shown; there are never empty boxes. The same images are used in structured data.
 
 **Pickup-only tours.** In Booking settings › Pickup & location, untick **Guests can meet us at the meeting point** when every guest is picked up: the card and the form then offer only the pickup areas (the first one preselected), a booking needs a pickup area, and the facts no longer show a meeting point. Without a meeting point guests are never offered to meet you. When **Hotel pickup** is “Guest may add it”, add the price as an add-on with “Shows when: Guest chooses hotel pickup”; without one, guests see “price on request” and the tour edit screen warns.
+
+**Titles are not headings.** The titles of the booking card and the booking form (“Book this tour”, “Request a quote”) are labels, printed as a paragraph, so tour pages do not repeat the same heading. If a title should be a heading, choose it in the Elementor widget (**Title HTML tag**) or with `title_tag="h3"` in the shortcode; the look stays the same.
 
 ## Mobile bar and the look of the widget
 

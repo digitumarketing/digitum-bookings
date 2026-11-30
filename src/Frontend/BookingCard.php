@@ -57,28 +57,30 @@ final class BookingCard {
 	 */
 	public static function defaults(): array {
 		return array(
-			'title'    => '',
-			'sticky'   => true,
-			'whatsapp' => true,
-			'trust'    => null,
+			'title'     => '',
+			'title_tag' => '',
+			'sticky'    => true,
+			'whatsapp'  => true,
+			'trust'     => null,
 		);
 	}
 
 	/**
-	 * Shortcode: [dgb_booking_card product="123" title="" sticky="1" whatsapp="1" trust1="" trust2="" trust3=""].
+	 * Shortcode: [dgb_booking_card product="123" title="" title_tag="p" sticky="1" whatsapp="1" trust1="" trust2="" trust3=""].
 	 *
 	 * @param array<string, string>|string $atts Attributes.
 	 */
 	public function shortcode( $atts ): string {
 		$atts  = shortcode_atts(
 			array(
-				'product'  => '',
-				'title'    => '',
-				'sticky'   => '1',
-				'whatsapp' => '1',
-				'trust1'   => null,
-				'trust2'   => null,
-				'trust3'   => null,
+				'product'   => '',
+				'title'     => '',
+				'title_tag' => '',
+				'sticky'    => '1',
+				'whatsapp'  => '1',
+				'trust1'    => null,
+				'trust2'    => null,
+				'trust3'    => null,
 			),
 			is_array( $atts ) ? $atts : array(),
 			'dgb_booking_card'
@@ -88,10 +90,11 @@ final class BookingCard {
 		return $this->render(
 			$id,
 			array(
-				'title'    => (string) $atts['title'],
-				'sticky'   => ! in_array( strtolower( (string) $atts['sticky'] ), array( '0', 'no', 'false', 'off' ), true ),
-				'whatsapp' => ! in_array( strtolower( (string) $atts['whatsapp'] ), array( '0', 'no', 'false', 'off' ), true ),
-				'trust'    => $trust,
+				'title'     => (string) $atts['title'],
+				'title_tag' => sanitize_key( (string) $atts['title_tag'] ),
+				'sticky'    => ! in_array( strtolower( (string) $atts['sticky'] ), array( '0', 'no', 'false', 'off' ), true ),
+				'whatsapp'  => ! in_array( strtolower( (string) $atts['whatsapp'] ), array( '0', 'no', 'false', 'off' ), true ),
+				'trust'     => $trust,
 			)
 		);
 	}
@@ -137,7 +140,8 @@ final class BookingCard {
 	 * @param array<string, mixed> $options    Options.
 	 */
 	private function card( int $product_id, Product $product, array $options ): string {
-		$view = $this->view( $product_id, $product, $options + self::defaults() );
+		$view              = $this->view( $product_id, $product, $options + self::defaults() );
+		$view['title_tag'] = Template::title_tag( (string) ( $options['title_tag'] ?? '' ), 'card', $view );
 		return Template::render( 'front/booking-card', $view ) . Widget::credit();
 	}
 
@@ -352,6 +356,7 @@ final class BookingCard {
 			'id'          => $id,
 			'product'     => $product_id,
 			'title'       => $title,
+			'title_tag'   => '',
 			'arrival'     => $arrival,
 			'mode'        => $mode,
 			'on_request'  => $on_req,

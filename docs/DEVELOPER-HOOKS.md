@@ -237,6 +237,16 @@ Whether the mobile sticky bar shows on a tour page (after Settings › General �
 add_filter( 'dgb_sticky_bar_enabled', fn( bool $on, int $post_id ) => $on && 'corporate-events' !== get_post_field( 'post_name', $post_id ), 10, 2 );
 ```
 
+### `dgb_title_tag` (0.9.9)
+
+HTML tag of a booking widget's title. Titles are interface labels, so the default is `p`; return a heading tag only where the title should be part of the page outline. `$context` is `widget` (the booking form: inline, modal or hidden) or `card` (the booking card); `$view` is the template data. Allowed: `p`, `div`, `span`, `h2`–`h6`; anything else becomes `p`. The Elementor control “Title HTML tag” and the shortcode attribute `title_tag` set the value the filter receives.
+
+```php
+add_filter( 'dgb_title_tag', fn( string $tag, string $context ) => 'card' === $context ? 'h3' : $tag, 10, 2 );
+```
+
+Template overrides get it as `$view['title_tag']`; keep the title's `id`, which labels the section and the modal.
+
 ### `dgb_card_whatsapp_text` (0.9.0)
 
 The WhatsApp message of the booking card's “Ask on WhatsApp” button. `{tour}` becomes the tour name and `{details}` the guest's choices (date, option, quantity or guests, pickup).

@@ -15,6 +15,34 @@ defined( 'ABSPATH' ) || exit;
 final class Template {
 
 	/**
+	 * Tags a widget title may use (see title_tag()).
+	 */
+	public const TITLE_TAGS = array( 'p', 'div', 'span', 'h2', 'h3', 'h4', 'h5', 'h6' );
+
+	/**
+	 * HTML tag of a widget's title. Titles are interface labels, not page headings, so the default is `p`; a site
+	 * that wants a heading sets it per widget (Elementor control, shortcode `title_tag`) or with `dgb_title_tag`.
+	 *
+	 * @param string               $tag     Tag chosen for this widget ('' = default).
+	 * @param string               $context widget (booking form) or card (booking card).
+	 * @param array<string, mixed> $view    Template data.
+	 */
+	public static function title_tag( string $tag, string $context, array $view = array() ): string {
+		$tag = strtolower( trim( $tag ) );
+		$tag = in_array( $tag, self::TITLE_TAGS, true ) ? $tag : 'p';
+
+		/**
+		 * Filters the HTML tag of a booking widget's title. Allowed: p, div, span, h2–h6; anything else becomes p.
+		 *
+		 * @param string $tag     Tag (default p, or the widget's setting).
+		 * @param string $context widget (booking form, inline or modal) or card (booking card).
+		 * @param array  $view    Template data of the widget.
+		 */
+		$tag = strtolower( (string) apply_filters( 'dgb_title_tag', $tag, $context, $view ) );
+		return in_array( $tag, self::TITLE_TAGS, true ) ? $tag : 'p';
+	}
+
+	/**
 	 * Render a template to a string.
 	 *
 	 * @param string               $name Template name without extension, e.g. `front/booking-widget`.

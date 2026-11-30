@@ -76,6 +76,25 @@ final class BookingCardWidget extends \Elementor\Widget_Base {
 			)
 		);
 		$this->add_control(
+			'title_tag',
+			array(
+				'label'       => __( 'Title HTML tag', 'digitum-bookings' ),
+				'type'        => \Elementor\Controls_Manager::SELECT,
+				'default'     => 'p',
+				'options'     => array(
+					'p'    => 'p',
+					'div'  => 'div',
+					'span' => 'span',
+					'h2'   => 'H2',
+					'h3'   => 'H3',
+					'h4'   => 'H4',
+					'h5'   => 'H5',
+					'h6'   => 'H6',
+				),
+				'description' => __( 'The title is a label of the card, not a page heading. Choose a heading tag only if this title should be part of the page outline.', 'digitum-bookings' ),
+			)
+		);
+		$this->add_control(
 			'sticky',
 			array(
 				'label'        => __( 'Sticky in sidebar', 'digitum-bookings' ),
@@ -128,10 +147,11 @@ final class BookingCardWidget extends \Elementor\Widget_Base {
 		$html  = ElementorIntegration::card(
 			$id,
 			array(
-				'title'    => (string) ( $s['title'] ?? '' ),
-				'sticky'   => 'yes' === ( $s['sticky'] ?? 'yes' ),
-				'whatsapp' => 'yes' === ( $s['whatsapp'] ?? 'yes' ),
-				'trust'    => $trust,
+				'title'     => (string) ( $s['title'] ?? '' ),
+				'title_tag' => (string) ( $s['title_tag'] ?? 'p' ),
+				'sticky'    => 'yes' === ( $s['sticky'] ?? 'yes' ),
+				'whatsapp'  => 'yes' === ( $s['whatsapp'] ?? 'yes' ),
+				'trust'     => $trust,
 			)
 		);
 		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the templates escape their output.

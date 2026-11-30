@@ -83,4 +83,23 @@ final class ThemeTest extends TestCase {
 		Settings::upgrade();
 		$this->assertSame( 'replace', $this->options[ Settings::OPTION ]['general']['sticky_mode'], 'Nothing to carry over.' );
 	}
+
+	public function test_heading_styles_become_variables(): void {
+		$styles = array(
+			'h2'      => array( 'fontWeight' => '400' ),
+			'heading' => array(
+				'fontFamily'    => 'var:preset|font-family|sample-heading',
+				'fontWeight'    => '700',
+				'letterSpacing' => '-0.1px;}body{color:red',
+			),
+		);
+		\Brain\Monkey\Functions\when( 'wp_get_global_styles' )->alias( static fn( $path ) => $styles[ $path[1] ][ $path[3] ] ?? null );
+		$this->assertSame(
+			':where(.dgb-w,.dgb-o){--dgb-heading-font:var(--wp--preset--font-family--sample-heading);--dgb-heading-weight:400}',
+			Theme::heading_css(),
+			'h2 first, then heading; preset references become CSS variables; a value that could end the rule is dropped.'
+		);
+		\Brain\Monkey\Functions\when( 'wp_get_global_styles' )->justReturn( null );
+		$this->assertSame( '', Theme::heading_css(), 'No heading styles: nothing printed.' );
+	}
 }

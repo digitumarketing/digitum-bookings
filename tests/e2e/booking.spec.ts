@@ -132,6 +132,11 @@ test.describe( 'desktop', () => {
 		await page.goto( path( tours.buggy.url ) );
 		const w = page.locator( '[data-dgb-widget]' );
 		const first = w.locator( '.dgb-day[tabindex="0"]' );
+		await expect( w.locator( '.dgb-day' ).first() ).toBeVisible();
+		// On the last days of a month every day may be past or closed: the first open day is next month.
+		if ( ! ( await first.count() ) ) {
+			await w.locator( '[data-dgb-next-month]' ).click();
+		}
 		await first.focus();
 		const start = await first.getAttribute( 'data-date' );
 		await page.keyboard.press( 'ArrowRight' );

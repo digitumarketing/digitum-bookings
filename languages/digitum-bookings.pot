@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Digitum Bookings 0.9.8\n"
+"Project-Id-Version: Digitum Bookings 0.9.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/digitum-bookings\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T11:34:33+00:00\n"
+"POT-Creation-Date: 2026-11-30T12:12:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: digitum-bookings\n"
@@ -73,7 +73,7 @@ msgstr ""
 #: src/Admin/Screens/ReportsScreen.php:140
 #: src/Admin/Screens/ToolsScreen.php:165
 #: src/Admin/Screens/ToolsScreen.php:435
-#: src/Frontend/Widget.php:458
+#: src/Frontend/Widget.php:460
 #: src/Integrations/Elementor/BookingWidget.php:56
 #: src/Integrations/Elementor/PriceTableWidget.php:56
 #: src/Integrations/Elementor/TourFactsWidget.php:58
@@ -91,11 +91,11 @@ msgstr ""
 #: src/Admin/Screens/ManifestScreen.php:330
 #: src/Admin/Screens/PaymentsScreen.php:265
 #: src/Admin/Screens/PaymentsScreen.php:366
-#: src/Frontend/Widget.php:460
+#: src/Frontend/Widget.php:462
 #: src/Services/Notifications/MergeTags.php:104
 #: src/Services/Privacy.php:143
-#: templates/front/booking-card.php:39
-#: templates/front/booking-widget.php:118
+#: templates/front/booking-card.php:45
+#: templates/front/booking-widget.php:125
 #: templates/front/confirmation.php:64
 msgid "Date"
 msgstr ""
@@ -104,23 +104,23 @@ msgstr ""
 #: src/Admin/Screens/BookingsScreen.php:307
 #: src/Admin/Screens/DashboardScreen.php:159
 #: src/Admin/Screens/ReportsScreen.php:226
-#: src/Frontend/Widget.php:462
+#: src/Frontend/Widget.php:464
 #: src/Services/Notifications/MergeTags.php:106
 #: src/Services/Privacy.php:145
-#: templates/front/booking-widget.php:140
+#: templates/front/booking-widget.php:147
 #: templates/front/confirmation.php:71
 msgid "Guests"
 msgstr ""
 
 #: src/Admin/ListTables/BookingsListTable.php:88
 #: src/Admin/Screens/PaymentsScreen.php:230
-#: src/Frontend/BookingCard.php:324
-#: src/Frontend/BookingCard.php:370
-#: src/Frontend/BookingCard.php:386
-#: src/Frontend/Widget.php:428
+#: src/Frontend/BookingCard.php:328
+#: src/Frontend/BookingCard.php:375
+#: src/Frontend/BookingCard.php:391
+#: src/Frontend/Widget.php:430
 #: src/Services/Notifications/MergeTags.php:108
 #: src/Services/Privacy.php:154
-#: templates/front/booking-card.php:111
+#: templates/front/booking-card.php:117
 #: templates/front/confirmation.php:178
 msgid "Total"
 msgstr ""
@@ -180,10 +180,10 @@ msgstr ""
 #: src/Admin/Screens/OffersScreen.php:216
 #: src/Frontend/TourOutputs.php:243
 #: src/Frontend/TourOutputs.php:278
-#: src/Frontend/Widget.php:339
-#: templates/front/booking-widget.php:65
-#: templates/front/booking-widget.php:78
-#: templates/front/booking-widget.php:424
+#: src/Frontend/Widget.php:341
+#: templates/front/booking-widget.php:71
+#: templates/front/booking-widget.php:85
+#: templates/front/booking-widget.php:431
 msgid "From"
 msgstr ""
 
@@ -238,7 +238,7 @@ msgstr[1] ""
 #: src/Admin/ListTables/BookingsListTable.php:272
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:206
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:558
-#: src/Frontend/Widget.php:442
+#: src/Frontend/Widget.php:444
 msgid "On request"
 msgstr ""
 
@@ -416,8 +416,8 @@ msgid "Seats per vehicle"
 msgstr ""
 
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:226
-#: templates/front/booking-card.php:21
-#: templates/front/booking-widget.php:23
+#: templates/front/booking-card.php:27
+#: templates/front/booking-widget.php:29
 msgid "Children"
 msgstr ""
 
@@ -811,14 +811,14 @@ msgstr ""
 #. translators: 1: "Hotel pickup", 2: pickup zone.
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:599
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:620
-#: src/Frontend/BookingCard.php:179
-#: src/Frontend/Widget.php:464
+#: src/Frontend/BookingCard.php:183
+#: src/Frontend/Widget.php:466
 #: src/Services/BookingDetails.php:83
 #: src/Services/Pricing/PriceCalculator.php:129
 #: src/Services/Pricing/PriceCalculator.php:133
 #: src/Services/Privacy.php:151
-#: templates/front/booking-widget.php:222
-#: templates/front/booking-widget.php:230
+#: templates/front/booking-widget.php:229
+#: templates/front/booking-widget.php:237
 #: templates/front/confirmation.php:85
 msgid "Hotel pickup"
 msgstr ""
@@ -852,7 +852,7 @@ msgstr ""
 #: src/Admin/Screens/ManifestScreen.php:249
 #: src/Admin/Screens/ManifestScreen.php:377
 #: src/Admin/Screens/ZonesScreen.php:101
-#: src/Frontend/BookingCard.php:173
+#: src/Frontend/BookingCard.php:177
 #: src/Frontend/TourOutputs.php:836
 #: src/Integrations/Elementor/Tags/MeetingPointTag.php:28
 #: src/Services/Notifications/Listener.php:204
@@ -948,10 +948,10 @@ msgstr ""
 #: src/Admin/Screens/BookingsScreen.php:305
 #: src/Admin/Screens/BookingsScreen.php:353
 #: src/Admin/Screens/DashboardScreen.php:157
-#: src/Frontend/Widget.php:461
+#: src/Frontend/Widget.php:463
 #: src/Services/Notifications/MergeTags.php:105
 #: src/Services/Privacy.php:144
-#: templates/front/booking-widget.php:132
+#: templates/front/booking-widget.php:139
 #: templates/front/confirmation.php:68
 msgid "Session"
 msgstr ""
@@ -1063,7 +1063,7 @@ msgstr ""
 #: src/Admin/Screens/BookingsScreen.php:142
 #: src/Gateways/PayOnArrival.php:28
 #: src/Settings/Settings.php:295
-#: templates/front/booking-card.php:30
+#: templates/front/booking-card.php:36
 msgid "Pay on arrival"
 msgstr ""
 
@@ -1148,14 +1148,14 @@ msgstr ""
 #: src/Admin/Screens/ZonesScreen.php:76
 #: src/Admin/Screens/ZonesScreen.php:146
 #: src/Frontend/TourOutputs.php:830
-#: src/Frontend/Widget.php:463
+#: src/Frontend/Widget.php:465
 #: src/Services/Notifications/MergeTags.php:107
-#: templates/front/booking-card.php:94
+#: templates/front/booking-card.php:100
 msgid "Pickup"
 msgstr ""
 
 #: src/Admin/Screens/BookingsScreen.php:320
-#: templates/front/booking-widget.php:171
+#: templates/front/booking-widget.php:178
 msgid "Extras"
 msgstr ""
 
@@ -1204,7 +1204,7 @@ msgstr ""
 #: src/Services/LlmsTxt.php:132
 #: src/Services/Privacy.php:147
 #: src/Settings/Settings.php:72
-#: templates/front/booking-widget.php:292
+#: templates/front/booking-widget.php:299
 msgid "Email"
 msgstr ""
 
@@ -1213,7 +1213,7 @@ msgstr ""
 #: src/Services/LlmsTxt.php:131
 #: src/Services/Privacy.php:148
 #: src/Settings/Settings.php:67
-#: templates/front/booking-widget.php:281
+#: templates/front/booking-widget.php:288
 msgid "Phone"
 msgstr ""
 
@@ -1544,7 +1544,7 @@ msgstr ""
 
 #: src/Admin/Screens/CouponsScreen.php:89
 #: src/Admin/Screens/CouponsScreen.php:148
-#: src/Frontend/Widget.php:433
+#: src/Frontend/Widget.php:435
 msgid "Discount"
 msgstr ""
 
@@ -2499,14 +2499,14 @@ msgid "Processing"
 msgstr ""
 
 #: src/Admin/Screens/PaymentsScreen.php:528
-#: src/Frontend/Widget.php:436
-#: templates/front/booking-widget.php:373
+#: src/Frontend/Widget.php:438
+#: templates/front/booking-widget.php:380
 msgid "Full amount"
 msgstr ""
 
 #: src/Admin/Screens/PaymentsScreen.php:531
 #: src/Services/Notifications/MergeTags.php:111
-#: templates/front/booking-widget.php:330
+#: templates/front/booking-widget.php:337
 msgid "Payment"
 msgstr ""
 
@@ -2773,19 +2773,19 @@ msgid "imported before"
 msgstr ""
 
 #: src/Admin/Screens/ToolsScreen.php:183
-#: src/Frontend/BookingCard.php:325
+#: src/Frontend/BookingCard.php:329
 #: src/Frontend/TourOutputs.php:241
 #: src/Frontend/TourOutputs.php:274
 #: src/Frontend/TourOutputs.php:402
 #: src/Frontend/TourOutputs.php:424
 #: src/Frontend/TourOutputs.php:799
-#: src/Frontend/Widget.php:351
+#: src/Frontend/Widget.php:353
 #: src/Services/Notifications/MergeTags.php:108
 #: src/Services/Schema.php:130
-#: templates/front/booking-widget.php:67
-#: templates/front/booking-widget.php:80
-#: templates/front/booking-widget.php:180
-#: templates/front/booking-widget.php:427
+#: templates/front/booking-widget.php:73
+#: templates/front/booking-widget.php:87
+#: templates/front/booking-widget.php:187
+#: templates/front/booking-widget.php:434
 msgid "Price on request"
 msgstr ""
 
@@ -2803,9 +2803,9 @@ msgstr ""
 
 #: src/Admin/Screens/ToolsScreen.php:202
 #: src/Frontend/TourWords.php:76
-#: src/Frontend/Widget.php:368
+#: src/Frontend/Widget.php:370
 #: src/Services/LlmsTxt.php:405
-#: templates/front/booking-widget.php:183
+#: templates/front/booking-widget.php:190
 msgid "per person"
 msgstr ""
 
@@ -3267,17 +3267,17 @@ msgstr ""
 msgid "included"
 msgstr ""
 
-#: src/Frontend/BookingCard.php:113
+#: src/Frontend/BookingCard.php:116
 msgid "Booking card: switch on “Take bookings for this tour” in the tour’s Booking settings to show it here."
 msgstr ""
 
 #. translators: %s: meeting point.
-#: src/Frontend/BookingCard.php:171
+#: src/Frontend/BookingCard.php:175
 #, php-format
 msgid "Meet at %s, free"
 msgstr ""
 
-#: src/Frontend/BookingCard.php:172
+#: src/Frontend/BookingCard.php:176
 msgid "Meet at the meeting point, free"
 msgstr ""
 
@@ -3286,33 +3286,33 @@ msgstr ""
 #. translators: 1: price basis, e.g. per buggy, 2: duration, e.g. 30 min.
 #. translators: 1: "Hotel pickup", 2: pickup zone.
 #. translators: 1: "Hotel pickup" (or the pickup add-on's name), 2: pickup zone.
-#: src/Frontend/BookingCard.php:179
-#: src/Frontend/BookingCard.php:184
+#: src/Frontend/BookingCard.php:183
+#: src/Frontend/BookingCard.php:188
 #: src/Frontend/TourOutputs.php:322
-#: src/Frontend/Widget.php:454
+#: src/Frontend/Widget.php:456
 #: src/Services/BookingDetails.php:83
 #: src/Services/Pricing/PriceCalculator.php:484
 #, php-format
 msgid "%1$s, %2$s"
 msgstr ""
 
-#: src/Frontend/BookingCard.php:220
+#: src/Frontend/BookingCard.php:224
 msgid "Cash or card on arrival"
 msgstr ""
 
-#: src/Frontend/BookingCard.php:220
+#: src/Frontend/BookingCard.php:224
 msgid "Cash or card on arrival, no deposit"
 msgstr ""
 
 #. translators: %s: what is booked, e.g. buggy or tour.
-#: src/Frontend/BookingCard.php:232
-#: src/Frontend/Widget.php:281
+#: src/Frontend/BookingCard.php:236
+#: src/Frontend/Widget.php:283
 #, php-format
 msgid "Book this %s"
 msgstr ""
 
 #. translators: 1: vehicles, capitalised (e.g. Buggies), 2: seats per vehicle.
-#: src/Frontend/BookingCard.php:240
+#: src/Frontend/BookingCard.php:244
 #, php-format
 msgid "%1$s · %2$d person each"
 msgid_plural "%1$s · %2$d people each"
@@ -3320,93 +3320,93 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: cars, capitalised (e.g. Cars), 2: guests per car.
-#: src/Frontend/BookingCard.php:247
+#: src/Frontend/BookingCard.php:251
 #, php-format
 msgid "%1$s · up to %2$d each"
 msgstr ""
 
 #. translators: %d: minimum age.
-#: src/Frontend/BookingCard.php:252
-#: templates/front/booking-card.php:19
-#: templates/front/booking-widget.php:20
+#: src/Frontend/BookingCard.php:256
+#: templates/front/booking-card.php:25
+#: templates/front/booking-widget.php:26
 msgid "Persons"
 msgstr ""
 
-#: src/Frontend/BookingCard.php:318
-#: src/Frontend/Widget.php:447
+#: src/Frontend/BookingCard.php:322
+#: src/Frontend/Widget.php:449
 msgid "today"
 msgstr ""
 
-#: src/Frontend/BookingCard.php:319
-#: src/Frontend/Widget.php:410
-#: templates/front/booking-card.php:46
-#: templates/front/booking-widget.php:121
+#: src/Frontend/BookingCard.php:323
+#: src/Frontend/Widget.php:412
+#: templates/front/booking-card.php:52
+#: templates/front/booking-widget.php:128
 msgid "Previous month"
 msgstr ""
 
-#: src/Frontend/BookingCard.php:320
-#: src/Frontend/Widget.php:411
-#: templates/front/booking-card.php:48
-#: templates/front/booking-widget.php:123
+#: src/Frontend/BookingCard.php:324
+#: src/Frontend/Widget.php:413
+#: templates/front/booking-card.php:54
+#: templates/front/booking-widget.php:130
 msgid "Next month"
 msgstr ""
 
-#: src/Frontend/BookingCard.php:321
-#: templates/front/booking-card.php:41
-#: templates/front/booking-card.php:44
+#: src/Frontend/BookingCard.php:325
+#: templates/front/booking-card.php:47
+#: templates/front/booking-card.php:50
 msgid "Choose a date"
 msgstr ""
 
-#: src/Frontend/BookingCard.php:322
-#: src/Frontend/BookingCard.php:388
+#: src/Frontend/BookingCard.php:326
+#: src/Frontend/BookingCard.php:393
 msgid "Total, VAT included"
 msgstr ""
 
-#: src/Frontend/BookingCard.php:323
-#: src/Frontend/BookingCard.php:388
+#: src/Frontend/BookingCard.php:327
+#: src/Frontend/BookingCard.php:393
 msgid "Total, plus VAT"
 msgstr ""
 
-#: src/Frontend/BookingCard.php:332
+#: src/Frontend/BookingCard.php:336
 msgid "Hello! I would like to book {tour}. {details}"
 msgstr ""
 
 #. translators: %s: date.
-#: src/Frontend/BookingCard.php:334
+#: src/Frontend/BookingCard.php:338
 #, php-format
 msgid "Date: %s"
 msgstr ""
 
 #. translators: %s: option name.
-#: src/Frontend/BookingCard.php:336
+#: src/Frontend/BookingCard.php:340
 #, php-format
 msgid "Option: %s"
 msgstr ""
 
 #. translators: %s: quantity.
-#: src/Frontend/BookingCard.php:338
+#: src/Frontend/BookingCard.php:342
 #, php-format
 msgid "Quantity: %s"
 msgstr ""
 
 #. translators: %s: pickup choice.
-#: src/Frontend/BookingCard.php:340
+#: src/Frontend/BookingCard.php:344
 #, php-format
 msgid "Pickup: %s"
 msgstr ""
 
 #. translators: %s: number of persons.
 #. translators: 1: number of persons.
-#: src/Frontend/BookingCard.php:342
-#: src/Frontend/Widget.php:469
+#: src/Frontend/BookingCard.php:346
+#: src/Frontend/Widget.php:471
 #, php-format
 msgid "Persons: %s"
 msgstr ""
 
 #. translators: %s: number of children.
 #. translators: 1: number of children.
-#: src/Frontend/BookingCard.php:344
-#: src/Frontend/Widget.php:471
+#: src/Frontend/BookingCard.php:348
+#: src/Frontend/Widget.php:473
 #, php-format
 msgid "Children: %s"
 msgstr ""
@@ -3575,10 +3575,10 @@ msgid "From %s"
 msgstr ""
 
 #: src/Frontend/TourOutputs.php:434
-#: src/Frontend/Widget.php:459
+#: src/Frontend/Widget.php:461
 #: src/Services/Privacy.php:142
-#: templates/front/booking-card.php:56
-#: templates/front/booking-widget.php:94
+#: templates/front/booking-card.php:62
+#: templates/front/booking-widget.php:101
 msgid "Option"
 msgstr ""
 
@@ -3602,8 +3602,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/Frontend/TourOutputs.php:481
-#: src/Frontend/Widget.php:353
-#: src/Frontend/Widget.php:455
+#: src/Frontend/Widget.php:355
+#: src/Frontend/Widget.php:457
 #: src/Integrations/Elementor/TourListWidget.php:73
 msgid "Included"
 msgstr ""
@@ -3620,7 +3620,7 @@ msgstr ""
 
 #. translators: %s: time.
 #: src/Frontend/TourOutputs.php:606
-#: src/Frontend/Widget.php:424
+#: src/Frontend/Widget.php:426
 #, php-format
 msgid "Starts %s"
 msgstr ""
@@ -3799,269 +3799,269 @@ msgstr ""
 msgid "%d min"
 msgstr ""
 
-#: src/Frontend/Widget.php:104
+#: src/Frontend/Widget.php:105
 msgid "Booking widget: switch on “Take bookings for this tour” in the tour’s Booking settings to show it here."
 msgstr ""
 
 #. translators: %s: "Digitum", linked to digitum.marketing.
-#: src/Frontend/Widget.php:322
+#: src/Frontend/Widget.php:324
 #, php-format
 msgid "Booking by %s"
 msgstr ""
 
 #. translators: 1: seats per vehicle, 2: price basis, e.g. per buggy.
-#: src/Frontend/Widget.php:336
+#: src/Frontend/Widget.php:338
 #, php-format
 msgid "%1$d seater, %2$s from"
 msgstr ""
 
 #. translators: %s: price basis, e.g. per person.
-#: src/Frontend/Widget.php:339
+#: src/Frontend/Widget.php:341
 #, php-format
 msgid "%s from"
 msgstr ""
 
-#: src/Frontend/Widget.php:364
+#: src/Frontend/Widget.php:366
 #: src/Services/LlmsTxt.php:407
-#: templates/front/booking-widget.php:184
+#: templates/front/booking-widget.php:191
 msgid "per vehicle"
 msgstr ""
 
-#: src/Frontend/Widget.php:366
+#: src/Frontend/Widget.php:368
 msgid "per car"
 msgstr ""
 
-#: src/Frontend/Widget.php:413
+#: src/Frontend/Widget.php:415
 msgid "available"
 msgstr ""
 
-#: src/Frontend/Widget.php:414
+#: src/Frontend/Widget.php:416
 msgid "closed"
 msgstr ""
 
-#: src/Frontend/Widget.php:415
+#: src/Frontend/Widget.php:417
 msgid "past"
 msgstr ""
 
-#: src/Frontend/Widget.php:416
+#: src/Frontend/Widget.php:418
 msgid "not open yet"
 msgstr ""
 
-#: src/Frontend/Widget.php:417
+#: src/Frontend/Widget.php:419
 msgid "no tours"
 msgstr ""
 
-#: src/Frontend/Widget.php:418
+#: src/Frontend/Widget.php:420
 msgid "closed for today"
 msgstr ""
 
-#: src/Frontend/Widget.php:420
-#: templates/front/booking-widget.php:134
+#: src/Frontend/Widget.php:422
+#: templates/front/booking-widget.php:141
 msgid "Choose a date to see the times."
 msgstr ""
 
-#: src/Frontend/Widget.php:421
+#: src/Frontend/Widget.php:423
 msgid "No tours on this day. Please choose another date."
 msgstr ""
 
-#: src/Frontend/Widget.php:422
+#: src/Frontend/Widget.php:424
 msgid "Loading…"
 msgstr ""
 
 #. translators: %s: time range.
-#: src/Frontend/Widget.php:426
+#: src/Frontend/Widget.php:428
 #, php-format
 msgid "Pickup %s"
 msgstr ""
 
-#: src/Frontend/Widget.php:427
+#: src/Frontend/Widget.php:429
 msgid "Not available"
-msgstr ""
-
-#. translators: %s: VAT amount.
-#: src/Frontend/Widget.php:430
-#, php-format
-msgid "Includes VAT %s"
 msgstr ""
 
 #. translators: %s: VAT amount.
 #: src/Frontend/Widget.php:432
 #, php-format
+msgid "Includes VAT %s"
+msgstr ""
+
+#. translators: %s: VAT amount.
+#: src/Frontend/Widget.php:434
+#, php-format
 msgid "VAT %s"
 msgstr ""
 
-#: src/Frontend/Widget.php:434
+#: src/Frontend/Widget.php:436
 msgid "Pay now"
 msgstr ""
 
-#: src/Frontend/Widget.php:435
+#: src/Frontend/Widget.php:437
 msgid "Due on arrival"
 msgstr ""
 
 #. translators: %s: deposit percentage.
-#: src/Frontend/Widget.php:438
+#: src/Frontend/Widget.php:440
 #, php-format
 msgid "%s%% deposit"
 msgstr ""
 
 #. translators: 1: amount now, 2: amount on arrival.
-#: src/Frontend/Widget.php:440
+#: src/Frontend/Widget.php:442
 #, php-format
 msgid "%1$s now, %2$s on arrival"
 msgstr ""
 
 #. translators: %s: meeting point.
-#: src/Frontend/Widget.php:441
-#: templates/front/booking-widget.php:216
+#: src/Frontend/Widget.php:443
+#: templates/front/booking-widget.php:223
 msgid "Free"
 msgstr ""
 
 #. translators: 1: current step, 2: number of steps, 3: step name.
-#: src/Frontend/Widget.php:444
+#: src/Frontend/Widget.php:446
 #, php-format
 msgid "Step %1$s of %2$s: %3$s"
 msgstr ""
 
 #. translators: %s: date, e.g. Thu 5 Nov 2026.
-#: src/Frontend/Widget.php:446
+#: src/Frontend/Widget.php:448
 #, php-format
 msgid "Selected: %s"
 msgstr ""
 
 #. translators: %s: VAT rate, e.g. 5%.
-#: src/Frontend/Widget.php:449
+#: src/Frontend/Widget.php:451
 #, php-format
 msgid "Prices include %s VAT"
 msgstr ""
 
-#: src/Frontend/Widget.php:456
+#: src/Frontend/Widget.php:458
 msgid "Cash or card when we pick you up."
 msgstr ""
 
-#: src/Frontend/Widget.php:457
+#: src/Frontend/Widget.php:459
 #: src/Gateways/PayOnArrival.php:35
 msgid "Cash or card at the meeting point."
 msgstr ""
 
 #. translators: %s: meeting point.
-#: src/Frontend/Widget.php:466
+#: src/Frontend/Widget.php:468
 #: src/Services/Notifications/MergeTags.php:176
-#: templates/front/booking-widget.php:215
+#: templates/front/booking-widget.php:222
 #, php-format
 msgid "Meet us at %s"
 msgstr ""
 
 #. translators: %s: meeting point.
-#: src/Frontend/Widget.php:467
-#: templates/front/booking-widget.php:215
+#: src/Frontend/Widget.php:469
+#: templates/front/booking-widget.php:222
 msgid "Meet us at the meeting point"
 msgstr ""
 
 #. translators: 1: number of vehicles.
-#: src/Frontend/Widget.php:473
+#: src/Frontend/Widget.php:475
 #, php-format
 msgid "Vehicles: %s"
 msgstr ""
 
 #. translators: %s: total price.
-#: src/Frontend/Widget.php:475
+#: src/Frontend/Widget.php:477
 #, php-format
 msgid "Total: %s"
 msgstr ""
 
-#: src/Frontend/Widget.php:476
+#: src/Frontend/Widget.php:478
 msgid "Please enter the country code."
 msgstr ""
 
-#: src/Frontend/Widget.php:477
+#: src/Frontend/Widget.php:479
 msgid "Please enter 6 to 14 digits."
 msgstr ""
 
-#: src/Frontend/Widget.php:478
+#: src/Frontend/Widget.php:480
 #: src/Rest/AdminController.php:267
 #: src/Services/BookingValidator.php:36
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: src/Frontend/Widget.php:479
+#: src/Frontend/Widget.php:481
 #: src/Services/BookingValidator.php:31
 msgid "Please enter your full name."
 msgstr ""
 
-#: src/Frontend/Widget.php:480
+#: src/Frontend/Widget.php:482
 msgid "Sending…"
 msgstr ""
 
-#: src/Frontend/Widget.php:481
+#: src/Frontend/Widget.php:483
 msgid "Something went wrong. Please check your connection and try again."
 msgstr ""
 
-#: src/Frontend/Widget.php:482
+#: src/Frontend/Widget.php:484
 #: src/Services/BookingService.php:152
 #: src/Services/BookingService.php:171
 msgid "Please check the highlighted fields."
 msgstr ""
 
-#: src/Frontend/Widget.php:483
+#: src/Frontend/Widget.php:485
 #: src/Services/BookingService.php:142
 #: src/Services/Pricing/ErrorMessages.php:26
 msgid "Please choose an option."
 msgstr ""
 
-#: src/Frontend/Widget.php:484
+#: src/Frontend/Widget.php:486
 msgid "Please choose a date and a session."
 msgstr ""
 
-#: src/Frontend/Widget.php:485
+#: src/Frontend/Widget.php:487
 #: src/Services/Pricing/ErrorMessages.php:28
 msgid "Please add at least one guest."
 msgstr ""
 
-#: src/Frontend/Widget.php:486
+#: src/Frontend/Widget.php:488
 #: src/Services/BookingService.php:111
 #: src/Services/Pricing/ErrorMessages.php:43
 msgid "Please choose your pickup area."
 msgstr ""
 
-#: src/Frontend/Widget.php:487
+#: src/Frontend/Widget.php:489
 #: src/Services/BookingValidator.php:49
 msgid "Please tell us your hotel or pickup address."
 msgstr ""
 
-#: src/Frontend/Widget.php:488
+#: src/Frontend/Widget.php:490
 msgid "This field is required."
 msgstr ""
 
-#: src/Frontend/Widget.php:489
+#: src/Frontend/Widget.php:491
 #: src/Services/BookingService.php:125
 msgid "Please choose how you want to pay."
 msgstr ""
 
-#: src/Frontend/Widget.php:490
+#: src/Frontend/Widget.php:492
 #: src/Services/BookingValidator.php:53
 msgid "Please accept the booking terms."
 msgstr ""
 
 #. translators: %s: amount.
-#: src/Frontend/Widget.php:492
+#: src/Frontend/Widget.php:494
 #, php-format
 msgid "Continue to payment · %s"
 msgstr ""
 
-#: src/Frontend/Widget.php:493
-#: src/Frontend/Widget.php:494
-#: templates/front/booking-widget.php:412
+#: src/Frontend/Widget.php:495
+#: src/Frontend/Widget.php:496
+#: templates/front/booking-widget.php:419
 msgid "Confirm booking"
 msgstr ""
 
 #. translators: %s: amount.
-#: src/Frontend/Widget.php:496
+#: src/Frontend/Widget.php:498
 #, php-format
 msgid "Book now · %s by bank transfer"
 msgstr ""
 
 #. translators: %s: coupon code.
-#: src/Frontend/Widget.php:498
+#: src/Frontend/Widget.php:500
 #, php-format
 msgid "Coupon %s applied."
 msgstr ""
@@ -4204,28 +4204,37 @@ msgid "Empty: “Book this” and what the tour is called (Booking settings › 
 msgstr ""
 
 #: src/Integrations/Elementor/BookingCardWidget.php:81
+#: src/Integrations/Elementor/BookingWidget.php:84
+msgid "Title HTML tag"
+msgstr ""
+
+#: src/Integrations/Elementor/BookingCardWidget.php:94
+msgid "The title is a label of the card, not a page heading. Choose a heading tag only if this title should be part of the page outline."
+msgstr ""
+
+#: src/Integrations/Elementor/BookingCardWidget.php:100
 msgid "Sticky in sidebar"
 msgstr ""
 
-#: src/Integrations/Elementor/BookingCardWidget.php:85
+#: src/Integrations/Elementor/BookingCardWidget.php:104
 msgid "On computers (1025 px and wider) the card stays in view while the page scrolls."
 msgstr ""
 
-#: src/Integrations/Elementor/BookingCardWidget.php:91
+#: src/Integrations/Elementor/BookingCardWidget.php:110
 msgid "“Ask on WhatsApp” button"
 msgstr ""
 
-#: src/Integrations/Elementor/BookingCardWidget.php:95
+#: src/Integrations/Elementor/BookingCardWidget.php:114
 msgid "Opens WhatsApp with the business phone (Settings › General) and the guest’s choices. Hidden without a phone number."
 msgstr ""
 
 #. translators: %d: line number.
-#: src/Integrations/Elementor/BookingCardWidget.php:103
+#: src/Integrations/Elementor/BookingCardWidget.php:122
 #, php-format
 msgid "Trust line %d"
 msgstr ""
 
-#: src/Integrations/Elementor/BookingCardWidget.php:106
+#: src/Integrations/Elementor/BookingCardWidget.php:125
 msgid "Empty: the default (line 1 the cancellation summary from Settings › General, line 3 how guests pay, line 2 none). Type - to hide a line."
 msgstr ""
 
@@ -4256,6 +4265,10 @@ msgstr ""
 
 #: src/Integrations/Elementor/BookingWidget.php:78
 msgid "Hidden: nothing shows here; the booking card, links to #book and the mobile bar open the form."
+msgstr ""
+
+#: src/Integrations/Elementor/BookingWidget.php:97
+msgid "The title is a label of the form, not a page heading. Choose a heading tag only if this title should be part of the page outline."
 msgstr ""
 
 #: src/Integrations/Elementor/GalleryWidget.php:63
@@ -5792,11 +5805,11 @@ msgid "Custom (developer filter dgb_schema_rating)"
 msgstr ""
 
 #: src/Services/Schema.php:129
-#: templates/front/booking-card.php:122
-#: templates/front/booking-widget.php:70
-#: templates/front/booking-widget.php:75
-#: templates/front/booking-widget.php:412
-#: templates/front/booking-widget.php:436
+#: templates/front/booking-card.php:128
+#: templates/front/booking-widget.php:76
+#: templates/front/booking-widget.php:82
+#: templates/front/booking-widget.php:419
+#: templates/front/booking-widget.php:443
 msgid "Request a quote"
 msgstr ""
 
@@ -6585,42 +6598,42 @@ msgstr ""
 
 #. translators: %s: field, e.g. Adults.
 #. translators: %s: Adults, Children…
-#: templates/front/booking-card.php:84
-#: templates/front/booking-widget.php:153
+#: templates/front/booking-card.php:90
+#: templates/front/booking-widget.php:160
 #, php-format
 msgid "Fewer: %s"
 msgstr ""
 
 #. translators: %s: field, e.g. Adults.
 #. translators: %s: Adults, Children…
-#: templates/front/booking-card.php:86
-#: templates/front/booking-widget.php:155
+#: templates/front/booking-card.php:92
+#: templates/front/booking-widget.php:162
 #, php-format
 msgid "More: %s"
 msgstr ""
 
-#: templates/front/booking-card.php:122
+#: templates/front/booking-card.php:128
 msgid "Check availability"
 msgstr ""
 
-#: templates/front/booking-card.php:126
-#: templates/front/booking-widget.php:432
+#: templates/front/booking-card.php:132
+#: templates/front/booking-widget.php:439
 msgid "Ask on WhatsApp"
 msgstr ""
 
 #. translators: %d: minimum age.
-#: templates/front/booking-widget.php:20
+#: templates/front/booking-widget.php:26
 #, php-format
 msgid "Age %d and over"
 msgstr ""
 
-#: templates/front/booking-widget.php:29
-#: templates/front/booking-widget.php:140
+#: templates/front/booking-widget.php:35
+#: templates/front/booking-widget.php:147
 msgid "Vehicles"
 msgstr ""
 
 #. translators: %d: seats per vehicle.
-#: templates/front/booking-widget.php:32
+#: templates/front/booking-widget.php:38
 #, php-format
 msgid "%d seat each"
 msgid_plural "%d seats each"
@@ -6628,177 +6641,177 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: guests per car.
-#: templates/front/booking-widget.php:34
+#: templates/front/booking-widget.php:40
 #, php-format
 msgid "up to %d guest each"
 msgid_plural "up to %d guests each"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/front/booking-widget.php:70
-#: templates/front/booking-widget.php:436
+#: templates/front/booking-widget.php:76
+#: templates/front/booking-widget.php:443
 msgid "Book now"
 msgstr ""
 
-#: templates/front/booking-widget.php:75
+#: templates/front/booking-widget.php:82
 msgid "Book this tour"
 msgstr ""
 
-#: templates/front/booking-widget.php:84
+#: templates/front/booking-widget.php:91
 msgid "Close booking"
 msgstr ""
 
-#: templates/front/booking-widget.php:89
-#: templates/front/booking-widget.php:90
+#: templates/front/booking-widget.php:96
+#: templates/front/booking-widget.php:97
 msgid "Your trip"
 msgstr ""
 
-#: templates/front/booking-widget.php:140
+#: templates/front/booking-widget.php:147
 msgid "Vehicles and guests"
 msgstr ""
 
 #. translators: %d: minimum age.
-#: templates/front/booking-widget.php:161
+#: templates/front/booking-widget.php:168
 #, php-format
 msgid "Riders must be %d or over."
 msgstr ""
 
-#: templates/front/booking-widget.php:164
+#: templates/front/booking-widget.php:171
 msgid "The driver must show a driving licence."
 msgstr ""
 
-#: templates/front/booking-widget.php:189
+#: templates/front/booking-widget.php:196
 msgid "included in every booking"
 msgstr ""
 
-#: templates/front/booking-widget.php:204
-#: templates/front/booking-widget.php:205
+#: templates/front/booking-widget.php:211
+#: templates/front/booking-widget.php:212
 msgid "Pickup and details"
 msgstr ""
 
-#: templates/front/booking-widget.php:204
-#: templates/front/booking-widget.php:205
+#: templates/front/booking-widget.php:211
+#: templates/front/booking-widget.php:212
 msgid "Your details"
 msgstr ""
 
-#: templates/front/booking-widget.php:211
+#: templates/front/booking-widget.php:218
 msgid "Pickup or meeting point"
 msgstr ""
 
-#: templates/front/booking-widget.php:234
+#: templates/front/booking-widget.php:241
 msgid "Pickup area"
 msgstr ""
 
-#: templates/front/booking-widget.php:236
+#: templates/front/booking-widget.php:243
 msgid "Choose…"
 msgstr ""
 
-#: templates/front/booking-widget.php:246
+#: templates/front/booking-widget.php:253
 msgid "Hotel or address"
 msgstr ""
 
-#: templates/front/booking-widget.php:251
+#: templates/front/booking-widget.php:258
 msgid "Room number (optional)"
 msgstr ""
 
-#: templates/front/booking-widget.php:267
+#: templates/front/booking-widget.php:274
 #: templates/front/confirmation.php:105
 msgid "Open in maps"
 msgstr ""
 
-#: templates/front/booking-widget.php:276
+#: templates/front/booking-widget.php:283
 msgid "Full name"
 msgstr ""
 
-#: templates/front/booking-widget.php:285
+#: templates/front/booking-widget.php:292
 msgid "Country code"
 msgstr ""
 
-#: templates/front/booking-widget.php:294
+#: templates/front/booking-widget.php:301
 msgid "We send the quote here."
 msgstr ""
 
-#: templates/front/booking-widget.php:294
+#: templates/front/booking-widget.php:301
 msgid "Your confirmation and receipt are sent here."
 msgstr ""
 
-#: templates/front/booking-widget.php:298
+#: templates/front/booking-widget.php:305
 msgid "Nationality (optional)"
 msgstr ""
 
-#: templates/front/booking-widget.php:303
+#: templates/front/booking-widget.php:310
 msgid "What are you planning?"
 msgstr ""
 
-#: templates/front/booking-widget.php:308
+#: templates/front/booking-widget.php:315
 msgid "Add a note"
 msgstr ""
 
-#: templates/front/booking-widget.php:310
+#: templates/front/booking-widget.php:317
 msgid "Special requests (optional)"
 msgstr ""
 
-#: templates/front/booking-widget.php:318
-#: templates/front/booking-widget.php:319
+#: templates/front/booking-widget.php:325
+#: templates/front/booking-widget.php:326
 msgid "Review and send"
 msgstr ""
 
-#: templates/front/booking-widget.php:318
-#: templates/front/booking-widget.php:319
+#: templates/front/booking-widget.php:325
+#: templates/front/booking-widget.php:326
 msgid "Review and confirm"
 msgstr ""
 
-#: templates/front/booking-widget.php:347
+#: templates/front/booking-widget.php:354
 msgid "Pay on the day, cash or card. Nothing to pay now."
 msgstr ""
 
-#: templates/front/booking-widget.php:355
+#: templates/front/booking-widget.php:362
 msgid "Online booking is not available right now. Please contact us."
 msgstr ""
 
-#: templates/front/booking-widget.php:364
+#: templates/front/booking-widget.php:371
 msgid "Coupon code (optional)"
 msgstr ""
 
-#: templates/front/booking-widget.php:367
+#: templates/front/booking-widget.php:374
 msgid "Apply"
 msgstr ""
 
-#: templates/front/booking-widget.php:372
+#: templates/front/booking-widget.php:379
 msgid "How much to pay now"
 msgstr ""
 
 #. translators: %s: link to the booking terms.
-#: templates/front/booking-widget.php:386
+#: templates/front/booking-widget.php:393
 #, php-format
 msgid "I accept the %s"
 msgstr ""
 
-#: templates/front/booking-widget.php:387
+#: templates/front/booking-widget.php:394
 msgid "booking terms"
 msgstr ""
 
-#: templates/front/booking-widget.php:391
+#: templates/front/booking-widget.php:398
 msgid "I accept the booking terms"
 msgstr ""
 
-#: templates/front/booking-widget.php:396
+#: templates/front/booking-widget.php:403
 msgid "Send me offers and news (optional)"
 msgstr ""
 
-#: templates/front/booking-widget.php:399
+#: templates/front/booking-widget.php:406
 msgid "Leave this empty"
 msgstr ""
 
-#: templates/front/booking-widget.php:410
+#: templates/front/booking-widget.php:417
 msgid "Back"
 msgstr ""
 
-#: templates/front/booking-widget.php:411
+#: templates/front/booking-widget.php:418
 msgid "Continue"
 msgstr ""
 
-#: templates/front/booking-widget.php:418
+#: templates/front/booking-widget.php:425
 msgid "Online booking needs JavaScript. Please enable it or contact us to book."
 msgstr ""
 
