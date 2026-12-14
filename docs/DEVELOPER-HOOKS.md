@@ -371,6 +371,16 @@ add_action( 'dgb_offer_applied', function ( int $offer_id, int $booking_id, stri
 }, 10, 3 );
 ```
 
+### `dgb_booking_before_delete`, `dgb_booking_deleted` (0.9.10)
+
+Fire when an administrator deletes a booking for good (booking page, bookings list, bulk action or REST `?force=true`). `before_delete` runs while the rows still exist; `deleted` runs after the booking, its items, payments, payment screenshots, email log and timeline are gone. Both get the booking id, the booking row and the staff user id.
+
+```php
+add_action( 'dgb_booking_deleted', function ( int $booking_id, array $booking, int $user_id ) {
+	// e.g. remove the booking from an external CRM.
+}, 10, 3 );
+```
+
 ### `dgb_booking_erased` (0.5.0)
 
 Fires after a booking's guest data was erased.
@@ -431,7 +441,8 @@ Namespace `dgb/v1`. Logged-in staff send the REST nonce (`X-WP-Nonce`); external
 | `admin/bookings` | POST `product` + the public booking fields (`variant_id`, `date`, `session_id`, `adults` (persons), `children`, `units`, `pickup`, `zone_id`, `hotel`, `room`, `addons`, `payment_method`, `name`, `email`, `phone_code`, `phone`, …) | managers | booking or enquiry taken by staff (source `admin`, no terms checkbox); returns `booking_page` and `payment_link`; 201 |
 | `admin/bookings/{id}` | GET | managers | one booking |
 | `admin/bookings/{id}` | PATCH `customer` {`name`, `email`, `phone`, `nationality`}, `special_requests`, `vehicle`, `note`, `date` + `session`, `action` | managers | change a booking |
-| `admin/bookings/{id}` | DELETE | managers | cancels the booking (bookings are never deleted; use the privacy eraser for guest data) |
+| `admin/bookings/{id}` | DELETE | managers | cancels the booking (use the privacy eraser for guest data) |
+| `admin/bookings/{id}?force=true` | DELETE | administrators (`dgb_delete_bookings`) | deletes the booking for good with its items, payments, screenshots, email log and timeline; returns `deleted`, `id`, `reference` (0.9.10) |
 | `admin/bookings/{id}/checkin` | POST `arrived` (true / false) | guides and managers | arrived or no-show |
 | `admin/bookings/{id}/reschedule` | POST `date`, `session` | managers | move a booking (the guest is emailed) |
 | `admin/bookings/{id}/status` | POST `action` | guides: `check_in`, `no_show`, `undo`; managers: also `confirm`, `cancel` | |

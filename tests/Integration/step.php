@@ -132,6 +132,17 @@ switch ( $dgb_action ) {
 		}
 		break;
 
+	case 'booking_rows':
+		// Rows that belong to one booking id, table by table (0.9.10 delete).
+		global $wpdb;
+		foreach ( array( 'bookings' => 'id', 'booking_items' => 'booking_id', 'booking_events' => 'booking_id', 'payments' => 'booking_id', 'payment_proofs' => 'booking_id', 'notifications' => 'booking_id' ) as $dgb_t => $dgb_col ) {
+			$dgb_out['rows'][ $dgb_t ] = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}dgb_{$dgb_t} WHERE {$dgb_col} = %d", (int) $dgb_args['id'] ) ); // phpcs:ignore
+		}
+		$dgb_out['proof_file'] = isset( $dgb_args['file'] ) ? is_file( \Digitum\Bookings\Services\ProofService::dir() . '/' . $dgb_args['file'] ) : false;
+		$dgb_out['reminder'] = function_exists( 'as_next_scheduled_action' ) ? as_next_scheduled_action( 'dgb_send_reminder', array( (int) $dgb_args['id'] ), 'digitum-bookings' ) : false;
+		$dgb_out['caps']     = array( 'admin' => user_can( 1, 'dgb_delete_bookings' ), 'manager' => isset( $dgb_args['manager'] ) ? user_can( (int) $dgb_args['manager'], 'dgb_delete_bookings' ) : null );
+		break;
+
 	case 'count_bookings':
 		global $wpdb;
 		$dgb_out['rows']     = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}dgb_bookings" );
@@ -722,6 +733,9 @@ switch ( $dgb_action ) {
 				break;
 			case 'erase':
 				$dgb_result = $dgb_actions->erase( $dgb_id, 1 );
+				break;
+			case 'delete':
+				$dgb_result = $dgb_actions->delete( $dgb_id, 1 );
 				break;
 			case 'resend':
 				$dgb_result = ( new \Digitum\Bookings\Services\Notifications\Mailer( \Digitum\Bookings\Plugin::instance()->settings() ) )->resend( (int) $dgb_args['log'] );

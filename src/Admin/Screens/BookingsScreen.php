@@ -75,7 +75,7 @@ final class BookingsScreen {
 	 */
 	public function register_hooks(): void {
 		add_action( 'admin_menu', array( $this, 'menu' ), 15 );
-		foreach ( array( 'status', 'reschedule', 'quote', 'note', 'vehicle', 'erase', 'resend' ) as $action ) {
+		foreach ( array( 'status', 'reschedule', 'quote', 'note', 'vehicle', 'erase', 'resend', 'delete' ) as $action ) {
 			add_action( 'admin_post_dgb_booking_' . $action, array( $this, 'handle_' . $action ) );
 		}
 		add_action( 'admin_post_dgb_export_bookings', array( $this, 'export' ) );
@@ -165,14 +165,27 @@ final class BookingsScreen {
 	}
 
 	/**
-	 * Bulk cancel or erase.
+	 * Bulk cancel, erase or delete.
 	 */
 	private function bulk(): void {
 		$action = $this->table ? $this->table->current_action() : false;
-		if ( ! in_array( $action, array( 'cancel', 'erase' ), true ) ) {
+		if ( ! in_array( $action, array( 'cancel', 'erase', 'delete' ), true ) ) {
 			return;
 		}
 		check_admin_referer( 'bulk-bookings' );
+		if ( 'delete' === $action ) {
+			if ( ! current_user_can( Capabilities::DELETE_BOOKINGS ) ) {
+				wp_die( esc_html__( 'Only administrators can delete bookings.', 'digitum-bookings' ), '', array( 'response' => 403 ) );
+			}
+			$ids  = isset( $_REQUEST['bookings'] ) ? array_map( 'absint', (array) wp_unslash( $_REQUEST['bookings'] ) ) : array();
+			$done = 0;
+			foreach ( $ids as $id ) {
+				$done += true === $this->actions->delete( $id, get_current_user_id() ) ? 1 : 0;
+			}
+			/* translators: %d: number of bookings. */
+			wp_safe_redirect( self::url( 0, array( 'dgb_notice' => sprintf( _n( '%d booking deleted permanently.', '%d bookings deleted permanently.', $done, 'digitum-bookings' ), $done ) ) ) );
+			exit;
+		}
 		$ids  = isset( $_REQUEST['bookings'] ) ? array_map( 'absint', (array) wp_unslash( $_REQUEST['bookings'] ) ) : array();
 		$done = 0;
 		foreach ( $ids as $id ) {
@@ -469,7 +482,43 @@ final class BookingsScreen {
 				<button class="button button-link-delete"><?php esc_html_e( 'Erase guest data', 'digitum-bookings' ); ?></button>
 			</form>
 		<?php endif; ?>
+
+		<?php if ( current_user_can( Capabilities::DELETE_BOOKINGS ) ) : ?>
+			<h2><?php esc_html_e( 'Delete booking', 'digitum-bookings' ); ?></h2>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return confirm(<?php echo esc_attr( (string) wp_json_encode( self::delete_question() ) ); ?>);">
+				<input type="hidden" name="action" value="dgb_booking_delete">
+				<input type="hidden" name="booking" value="<?php echo esc_attr( (string) $id ); ?>">
+				<?php wp_nonce_field( 'dgb_booking_delete_' . $id ); ?>
+				<p class="description"><?php esc_html_e( 'For test bookings and mistakes: removes the booking and everything that belongs to it, also from reports. To keep the amounts for reports, cancel the booking or erase the guest data instead.', 'digitum-bookings' ); ?></p>
+				<button class="button button-link-delete"><?php esc_html_e( 'Delete permanently', 'digitum-bookings' ); ?></button>
+			</form>
+		<?php endif; ?>
 		<?php
+	}
+
+	/**
+	 * The question asked before a booking is deleted.
+	 */
+	public static function delete_question(): string {
+		return __( 'Delete this booking permanently? Its trip, payments, payment screenshots, email log and timeline are removed and cannot be restored, and reports will no longer count it. Nobody is emailed.', 'digitum-bookings' );
+	}
+
+	/**
+	 * Link that deletes one booking (row action), with its nonce.
+	 *
+	 * @param int $id Booking id.
+	 */
+	public static function delete_url( int $id ): string {
+		return wp_nonce_url(
+			add_query_arg(
+				array(
+					'action'  => 'dgb_booking_delete',
+					'booking' => $id,
+				),
+				admin_url( 'admin-post.php' )
+			),
+			'dgb_booking_delete_' . $id
+		);
 	}
 
 	/**
@@ -572,6 +621,24 @@ final class BookingsScreen {
 		$id = $this->check( 'dgb_booking_vehicle_' );
 		$this->actions->set_vehicle( $id, isset( $_POST['vehicle'] ) ? sanitize_text_field( wp_unslash( $_POST['vehicle'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in check().
 		$this->back( $id, true, __( 'Vehicle saved.', 'digitum-bookings' ) );
+	}
+
+	/**
+	 * Delete a booking for good (administrators; the button on the booking page or the row action).
+	 */
+	public function handle_delete(): void {
+		$id = isset( $_REQUEST['booking'] ) ? absint( $_REQUEST['booking'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- verified next.
+		if ( ! current_user_can( Capabilities::DELETE_BOOKINGS ) || ! check_admin_referer( 'dgb_booking_delete_' . $id ) ) {
+			wp_die( esc_html__( 'Only administrators can delete bookings.', 'digitum-bookings' ), '', array( 'response' => 403 ) );
+		}
+		$booking = $this->bookings->find( $id );
+		$result  = $this->actions->delete( $id, get_current_user_id() );
+		if ( is_wp_error( $result ) ) {
+			$this->back( $id, $result, '' );
+		}
+		/* translators: %s: booking reference. */
+		wp_safe_redirect( self::url( 0, array( 'dgb_notice' => sprintf( __( 'Booking %s deleted permanently.', 'digitum-bookings' ), (string) ( $booking['reference'] ?? '' ) ) ) ) );
+		exit;
 	}
 
 	/**

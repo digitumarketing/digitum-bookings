@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 final class Capabilities {
 
 	public const VERSION_OPTION = 'dgb_roles_version';
-	public const VERSION        = '1';
+	public const VERSION        = '2';
 
 	public const MANAGE_SETTINGS = 'dgb_manage_settings';
 	public const MANAGE_BOOKINGS = 'dgb_manage_bookings';
@@ -23,6 +23,8 @@ final class Capabilities {
 	public const MANAGE_COUPONS  = 'dgb_manage_coupons';
 	public const VIEW_MANIFEST   = 'dgb_view_manifest';
 	public const CHECK_IN        = 'dgb_check_in';
+	// Deleting a booking for good (0.9.10): administrators only; managers cancel or erase guest data.
+	public const DELETE_BOOKINGS = 'dgb_delete_bookings';
 
 	/**
 	 * Every plugin capability.
@@ -37,6 +39,7 @@ final class Capabilities {
 			self::MANAGE_COUPONS,
 			self::VIEW_MANIFEST,
 			self::CHECK_IN,
+			self::DELETE_BOOKINGS,
 		);
 	}
 

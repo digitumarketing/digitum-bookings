@@ -13,6 +13,7 @@ use Digitum\Bookings\Database\Repositories\SessionRepository;
 use Digitum\Bookings\Database\Schema;
 use Digitum\Bookings\Domain\BookingStatus;
 use Digitum\Bookings\Frontend\Format;
+use Digitum\Bookings\Services\Notifications\Scheduler;
 use Digitum\Bookings\Services\Pricing\Money;
 use Digitum\Bookings\Settings\Settings;
 
@@ -301,6 +302,55 @@ final class BookingActions {
 		 * @param int $booking_id Booking id.
 		 */
 		do_action( 'dgb_booking_erased', $booking_id );
+		return true;
+	}
+
+	/**
+	 * Delete a booking for good: the booking, its items, payments, payment screenshots (files too), email log and
+	 * timeline, and its scheduled reminder. Nobody is emailed and reports no longer count it. A coupon use it took
+	 * is not given back.
+	 *
+	 * @param int $booking_id Booking id.
+	 * @param int $user_id    Staff user.
+	 * @return true|\WP_Error
+	 */
+	public function delete( int $booking_id, int $user_id ): bool|\WP_Error {
+		$booking = $this->bookings->find( $booking_id );
+		if ( ! $booking ) {
+			return new \WP_Error( 'dgb_not_found', __( 'Booking not found.', 'digitum-bookings' ), array( 'status' => 404 ) );
+		}
+
+		/**
+		 * Fires before a booking is deleted for good, while its rows still exist.
+		 *
+		 * @param int   $booking_id Booking id.
+		 * @param array $booking    Booking row.
+		 * @param int   $user_id    Staff user who deleted it.
+		 */
+		do_action( 'dgb_booking_before_delete', $booking_id, $booking, $user_id );
+
+		global $wpdb;
+		foreach ( ( new ProofRepository() )->for_booking( $booking_id ) as $proof ) {
+			$path = ProofService::path( $proof );
+			if ( $path ) {
+				wp_delete_file( $path );
+			}
+		}
+		foreach ( array( 'payment_proofs', 'payments', 'booking_events', 'notifications', 'booking_items' ) as $table ) {
+			$wpdb->delete( Schema::table( $table ), array( 'booking_id' => $booking_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom table.
+		}
+		$wpdb->delete( Schema::table( 'bookings' ), array( 'id' => $booking_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom table.
+		Scheduler::unschedule_reminder( $booking_id );
+		BookingDetails::forget( $booking_id );
+
+		/**
+		 * Fires after a booking was deleted for good.
+		 *
+		 * @param int   $booking_id Booking id (no longer in the database).
+		 * @param array $booking    The deleted booking row.
+		 * @param int   $user_id    Staff user who deleted it.
+		 */
+		do_action( 'dgb_booking_deleted', $booking_id, $booking, $user_id );
 		return true;
 	}
 }

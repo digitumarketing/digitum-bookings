@@ -2187,6 +2187,60 @@ if ( scenario( 'S' ) ) {
 	check( ! str_contains( $sc( '[dgb_booking display="inline"]' ), 'THEME OVERRIDE' ), 'without the override the plugin template is back' );
 }
 
+if ( scenario( 'T' ) ) {
+	echo "\nScenario T: delete a booking permanently (0.9.10)\n";
+	$site = make_site( 'v0910-delete' );
+	copy( __DIR__ . '/fake-gateways.php', "{$site}/wp-content/mu-plugins/fake-gateways.php" );
+	step( $site, 'install' );
+	step( $site, 'activate' );
+	$demo  = step( $site, 'demo_setup' );
+	$day   = $demo['tomorrow'];
+	$buggy = $demo['tours']['buggy'];
+	$ip    = 0;
+	$book  = static function ( string $method ) use ( $site, $buggy, $day, &$ip ) {
+		++$ip;
+		$r = step( $site, 'rest', array( 'method' => 'POST', 'route' => 'bookings', 'nonce' => true, 'ip' => '10.9.10.' . $ip, 'body' => array( 'product' => $buggy['id'], 'variant_id' => $buggy['variants']['1 hour'], 'date' => $day, 'session_id' => $buggy['sessions']['Evening'], 'units' => 1, 'payment_method' => $method, 'name' => 'Delete Test', 'email' => 'delete@example.com', 'phone_code' => '+1', 'phone' => '5550111', 'terms' => true ) ) );
+		return array( 'reference' => (string) $r['data']['reference'], 'id' => (int) step( $site, 'booking_state', array( 'reference' => $r['data']['reference'] ) )['booking']['id'] );
+	};
+	$keep    = $book( 'arrival' );
+	$gone    = $book( 'bank_transfer' );
+	$proof   = step( $site, 'proof_store', array( 'reference' => $gone['reference'], 'kind' => 'png' ) );
+	$manager = (int) step( $site, 'create_user', array( 'login' => 'manager1', 'role' => 'dgb_manager' ) )['id'];
+	step( $site, 'admin_action', array( 'id' => $gone['id'], 'op' => 'note', 'note' => 'Test booking' ) );
+	$before = step( $site, 'booking_rows', array( 'id' => $gone['id'], 'manager' => $manager, 'file' => $proof['proof']['file_path'] ) );
+	check( 1 === $before['rows']['bookings'] && 1 === $before['rows']['booking_items'] && $before['rows']['booking_events'] > 0 && 1 === $before['rows']['payment_proofs'] && $before['rows']['notifications'] > 0 && $before['proof_file'], 'a booking with items, timeline, email log and a payment screenshot' );
+	check( true === $before['caps']['admin'] && false === $before['caps']['manager'], 'administrators may delete bookings; booking managers may not' );
+
+	// Who sees the button.
+	$admin_html = step( $site, 'render_admin', array( 'screen' => 'bookings', 'get' => array( 'booking' => $gone['id'] ) ) )['html'];
+	$mgr_html   = step( $site, 'render_admin', array( 'screen' => 'bookings', 'get' => array( 'booking' => $gone['id'] ), 'user' => $manager ) )['html'];
+	check( str_contains( $admin_html, 'name="action" value="dgb_booking_delete"' ) && str_contains( $admin_html, 'Delete permanently' ) && str_contains( $admin_html, 'cannot be restored' ), 'booking page: administrators see “Delete permanently” with a confirmation' );
+	check( ! str_contains( $mgr_html, 'dgb_booking_delete' ) && str_contains( $mgr_html, 'dgb_booking_erase' ), 'booking page: managers do not (they keep cancel and erase)' );
+	$list = step( $site, 'render_admin', array( 'screen' => 'bookings' ) )['html'];
+	check( str_contains( $list, 'action=dgb_booking_delete' ) && str_contains( $list, '<option value="delete">Delete permanently</option>' ), 'bookings list: row action and bulk action for administrators' );
+	check( ! str_contains( step( $site, 'render_admin', array( 'screen' => 'bookings', 'user' => $manager ) )['html'], 'Delete permanently' ), 'bookings list: no delete for managers' );
+
+	// REST: managers cannot force-delete; DELETE without force still cancels.
+	$r = step( $site, 'rest', array( 'method' => 'DELETE', 'route' => 'admin/bookings/' . $gone['id'], 'query' => array( 'force' => 'true' ), 'user' => $manager ) );
+	check( 403 === $r['status'] && 1 === step( $site, 'booking_rows', array( 'id' => $gone['id'] ) )['rows']['bookings'], 'REST: a manager’s DELETE ?force=true is refused, the booking stays' );
+
+	// Delete.
+	$x     = step( $site, 'admin_action', array( 'id' => $gone['id'], 'op' => 'delete' ) );
+	$after = step( $site, 'booking_rows', array( 'id' => $gone['id'], 'file' => $proof['proof']['file_path'] ) );
+	check( true === $x['result'] && array( 'bookings' => 0, 'booking_items' => 0, 'booking_events' => 0, 'payments' => 0, 'payment_proofs' => 0, 'notifications' => 0 ) === $after['rows'], 'deleted: no rows left in any table for that booking' );
+	check( false === $after['proof_file'], 'deleted: the payment screenshot file is gone' );
+	check( false === $after['reminder'], 'deleted: no reminder left' );
+	check( 1 === step( $site, 'booking_rows', array( 'id' => $keep['id'] ) )['rows']['bookings'], 'other bookings are untouched' );
+	check( 'dgb_not_found' === ( step( $site, 'admin_action', array( 'id' => $gone['id'], 'op' => 'delete' ) )['error'] ?? '' ), 'deleting it again: not found' );
+
+	// REST force-delete by an administrator.
+	$r = step( $site, 'rest', array( 'method' => 'DELETE', 'route' => 'admin/bookings/' . $keep['id'], 'query' => array( 'force' => 'true' ), 'user' => 1 ) );
+	check( 200 === $r['status'] && true === $r['data']['deleted'] && $keep['reference'] === $r['data']['reference'] && 0 === step( $site, 'booking_rows', array( 'id' => $keep['id'] ) )['rows']['bookings'], 'REST: an administrator’s DELETE ?force=true deletes the booking' );
+	$third = $book( 'arrival' );
+	$r     = step( $site, 'rest', array( 'method' => 'DELETE', 'route' => 'admin/bookings/' . $third['id'], 'user' => 1 ) );
+	check( 200 === $r['status'] && 'cancelled' === $r['data']['status'] && 1 === step( $site, 'booking_rows', array( 'id' => $third['id'] ) )['rows']['bookings'], 'REST: DELETE without force still only cancels' );
+}
+
 /* -------------------------------------------------------------------- */
 $stripe_mock = getenv( 'DGB_STRIPE_MOCK' ) ?: '';
 if ( '' !== $stripe_mock && scenario( 'G' ) ) {
