@@ -84,7 +84,7 @@ test.describe( 'staff', () => {
 		await page.goto( '/wp-admin/admin.php?page=dgb-bookings' );
 		await page.getByLabel( 'Search bookings' ).fill( refs[ 4 ] );
 		await page.getByRole( 'button', { name: 'Search bookings' } ).click();
-		await page.getByRole( 'link', { name: refs[ 4 ] } ).click();
+		await page.getByRole( 'link', { name: refs[ 4 ], exact: true } ).click();
 		await expect( page.getByRole( 'heading', { name: `Booking ${ refs[ 4 ] }` } ) ).toBeVisible();
 
 		await page.getByLabel( 'Internal note' ).fill( 'Guest asked for a child seat.' );

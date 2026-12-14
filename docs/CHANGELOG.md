@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.10 (delete bookings)
+
+- **Delete a booking permanently** (administrators only). Use it for test bookings and mistakes; it is available in three places:
+  - **Delete permanently** at the bottom of the booking page;
+  - a **Delete permanently** link under the reference in the bookings list;
+  - the bulk action **Delete permanently**.
+  Each asks for confirmation first.
+- **What deleting removes:** the booking, its trip, payments, payment screenshots (also the files), email log and timeline, and its scheduled reminder. Nobody is emailed, and reports no longer count the booking. A coupon use it took is not given back.
+- **Who can delete:** booking managers keep Cancel and Erase guest data but cannot delete. The new capability `dgb_delete_bookings` is given to administrators (roles version 2).
+- REST: `DELETE admin/bookings/{id}?force=true` deletes for good (administrators); without `force` it still cancels.
+- New actions `dgb_booking_before_delete` and `dgb_booking_deleted`.
+
 ## 0.9.9 (widget titles are not page headings)
 
 - **Widget titles are no longer H2 headings by default**: the booking card's title (“Book this tour”) and the booking form's title (“Book this tour”, or “Request a quote” on enquiry tours, in the inline form, the modal and the hidden modal) are printed as `<p>` with the same class and id. A tour page no longer gets the same H2 two or three times, so the heading outline, SEO audits and screen reader heading lists stay clean. The section and the modal are still labelled by the title (`aria-labelledby`), and opening the modal still moves the focus to it.

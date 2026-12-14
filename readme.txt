@@ -4,7 +4,7 @@ Tags: bookings, tours, activities, reservations, deposits
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.9.9
+Stable tag: 0.9.10
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,6 +121,9 @@ In wp-content/uploads/dgb-private, outside the Media Library, under random file 
 
 == Changelog ==
 
+= 0.9.10 =
+* Administrators can delete bookings permanently (booking page, bookings list and bulk action), for test bookings and mistakes.
+
 = 0.9.9 =
 * Widget titles are no longer H2 headings by default; new Title HTML tag setting and dgb_title_tag filter.
 
@@ -212,6 +215,9 @@ In wp-content/uploads/dgb-private, outside the Media Library, under random file 
 * Foundation: settings, tour post type (attach or own), booking settings box, database tables, roles.
 
 == Upgrade Notice ==
+
+= 0.9.10 =
+Bookings can now be deleted permanently by administrators.
 
 = 0.9.9 =
 Widget titles are no longer H2 headings by default; new Title HTML tag setting and dgb_title_tag filter.

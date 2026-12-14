@@ -107,7 +107,7 @@ Everything below can be set in the theme's CSS without copying templates. Settin
 
 ## Bookings
 
-- **Bookings** lists everything. Use the status tabs, the filters (tour, dates, source, payment method) and the search box (reference, name, email or phone). Tick bookings to cancel them or erase guest data in bulk. **Export CSV** exports what the filters show.
+- **Bookings** lists everything. Use the status tabs, the filters (tour, dates, source, payment method) and the search box (reference, name, email or phone). Tick bookings to cancel them, erase guest data or (administrators) delete them permanently in bulk. **Export CSV** exports what the filters show.
 - Open a booking to see the trip, guest, payments, notes, emails and timeline. From there you can:
   - **Confirm** a booking that waits for payment (e.g. paid by another channel), **Cancel** it (the guest is emailed), mark the guest **arrived** or **no-show**.
   - **Change date or session**: the guest gets a "booking changed" email and the reminder moves.
@@ -115,6 +115,7 @@ Everything below can be set in the theme's CSS without copying templates. Settin
   - **Send a quote** for price-on-request tours: enter the price; the guest gets a payment link.
   - **Internal notes** (staff only), **Email the confirmation again**, **Resend** any email from the log.
   - **Erase guest data** when a guest asks: name, email, phone, hotel and screenshots are removed; the booking and its amounts stay for reports.
+  - **Delete permanently** (administrators only, also under each reference in the list) for test bookings and mistakes: the booking and everything that belongs to it (payments, screenshots, email log, timeline) are removed, also from reports. Nobody is emailed and it cannot be undone. To keep the amounts for reports, cancel instead.
 
 ## Calendar
 

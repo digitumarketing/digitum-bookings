@@ -7,6 +7,8 @@
 
 namespace Digitum\Bookings\Admin\ListTables;
 
+use Digitum\Bookings\Roles\Capabilities;
+
 use Digitum\Bookings\Admin\Screens\BookingsScreen;
 use Digitum\Bookings\Admin\Screens\PaymentsScreen;
 use Digitum\Bookings\Database\Repositories\BookingRepository;
@@ -110,10 +112,14 @@ final class BookingsListTable extends \WP_List_Table {
 	 * @return array<string, string>
 	 */
 	protected function get_bulk_actions(): array {
-		return array(
+		$actions = array(
 			'cancel' => __( 'Cancel', 'digitum-bookings' ),
 			'erase'  => __( 'Erase guest data', 'digitum-bookings' ),
 		);
+		if ( current_user_can( Capabilities::DELETE_BOOKINGS ) ) {
+			$actions['delete'] = __( 'Delete permanently', 'digitum-bookings' );
+		}
+		return $actions;
 	}
 
 	/**
@@ -218,7 +224,22 @@ final class BookingsListTable extends \WP_List_Table {
 	 */
 	protected function column_reference( $item ): string {
 		$created = PaymentsScreen::when( (string) $item['created_at'] );
-		return sprintf( '<a class="row-title" href="%1$s"><strong>%2$s</strong></a><br><span class="description">%3$s</span>', esc_url( BookingsScreen::url( (int) $item['id'] ) ), esc_html( $item['reference'] ), esc_html( $created ) );
+		$html    = sprintf( '<a class="row-title" href="%1$s"><strong>%2$s</strong></a><br><span class="description">%3$s</span>', esc_url( BookingsScreen::url( (int) $item['id'] ) ), esc_html( $item['reference'] ), esc_html( $created ) );
+		if ( current_user_can( Capabilities::DELETE_BOOKINGS ) ) {
+			$actions = array(
+				'view'   => sprintf( '<a href="%s">%s</a>', esc_url( BookingsScreen::url( (int) $item['id'] ) ), esc_html__( 'Open', 'digitum-bookings' ) ),
+				'delete' => sprintf(
+					'<a class="submitdelete" href="%1$s" onclick="return confirm(%2$s);" aria-label="%3$s">%4$s</a>',
+					esc_url( BookingsScreen::delete_url( (int) $item['id'] ) ),
+					esc_attr( (string) wp_json_encode( BookingsScreen::delete_question() ) ),
+					/* translators: %s: booking reference. */
+					esc_attr( sprintf( __( 'Delete booking %s permanently', 'digitum-bookings' ), $item['reference'] ) ),
+					esc_html__( 'Delete permanently', 'digitum-bookings' )
+				),
+			);
+			$html   .= $this->row_actions( $actions );
+		}
+		return $html;
 	}
 
 	/**

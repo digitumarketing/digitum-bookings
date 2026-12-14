@@ -53,14 +53,17 @@ test.describe( 'widget titles', () => {
 				// Rendered DOM.
 				await page.goto( path( tours[ tour ].url ) );
 				const card = page.locator( '[data-dgb-card]' );
+				// The card script is ready (a click before it would only follow the link).
+				await expect( card ).toHaveClass( /is-ready/ );
 				await expect( card.locator( '.dgb-bc-title' ) ).toHaveText( 'newyear' === tour ? 'Book this tour' : 'Book this buggy' );
 				await expect( page.locator( `[data-dgb-card] :is(${ HEADINGS }), [data-dgb-widget] :is(${ HEADINGS })` ) ).toHaveCount( 0 );
 				expect( await look( page, '.dgb-bc-title' ) ).toMatch( LOOK.card );
 				const cardFont = await asHeading( page, '.dgb-bc-title' );
 				expect( cardFont.title[ 0 ] ).toBe( cardFont.heading[ 0 ] );
 
-				// The modal: focus moves to its title and the dialog is named by it.
-				await card.locator( '[data-dgb-card-book]' ).click();
+				// The modal, opened by a "Book now" link: focus moves to its title and the dialog is named by it. (From the
+				// card with no date chosen the focus goes to the missing date instead, on purpose.)
+				await page.locator( 'a[href="#book"]' ).first().click();
 				const dialog = page.locator( '.dgb-portal.is-modal-open .dgb-panel.is-open' );
 				const title = dialog.locator( '.dgb-title' );
 				await expect( title ).toBeFocused();

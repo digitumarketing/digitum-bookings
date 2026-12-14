@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-10-22T16:32:13+00:00\n"
-"PO-Revision-Date: 2026-11-30T12:12:09+00:00\n"
+"PO-Revision-Date: 2026-12-14T16:09:23+00:00\n"
 "Language: ar\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 "X-Domain: digitum-bookings\n"
@@ -49,7 +49,7 @@ msgstr "https://digitum.marketing/"
 msgid "Digitum Bookings needs PHP %1$s or newer. This site runs PHP %2$s."
 msgstr "يتطلب Digitum Bookings إصدار PHP %1$s أو أحدث. يعمل هذا الموقع بإصدار PHP %2$s."
 
-#: src/Admin/ListTables/BookingsListTable.php:83
+#: src/Admin/ListTables/BookingsListTable.php:85
 #: src/Admin/Screens/ManifestScreen.php:228
 #: src/Admin/Screens/ManifestScreen.php:361
 #: src/Admin/Screens/PaymentsScreen.php:152
@@ -57,17 +57,17 @@ msgstr "يتطلب Digitum Bookings إصدار PHP %1$s أو أحدث. يعمل 
 msgid "Booking"
 msgstr "الحجز"
 
-#: src/Admin/ListTables/BookingsListTable.php:84
-#: src/Admin/Screens/BookingsScreen.php:366
+#: src/Admin/ListTables/BookingsListTable.php:86
+#: src/Admin/Screens/BookingsScreen.php:379
 #: src/Admin/Screens/ManifestScreen.php:229
 #: src/Admin/Screens/ManifestScreen.php:362
 #: src/Admin/Screens/PaymentsScreen.php:153
 msgid "Guest"
 msgstr "الضيف"
 
-#: src/Admin/ListTables/BookingsListTable.php:85
-#: src/Admin/ListTables/BookingsListTable.php:181
-#: src/Admin/Screens/BookingsScreen.php:301
+#: src/Admin/ListTables/BookingsListTable.php:87
+#: src/Admin/ListTables/BookingsListTable.php:187
+#: src/Admin/Screens/BookingsScreen.php:314
 #: src/Admin/Screens/CalendarScreen.php:174
 #: src/Admin/Screens/ManifestScreen.php:333
 #: src/Admin/Screens/ReportsScreen.php:140
@@ -85,9 +85,9 @@ msgstr "الضيف"
 msgid "Tour"
 msgstr "الجولة"
 
-#: src/Admin/ListTables/BookingsListTable.php:86
-#: src/Admin/Screens/BookingsScreen.php:303
-#: src/Admin/Screens/BookingsScreen.php:351
+#: src/Admin/ListTables/BookingsListTable.php:88
+#: src/Admin/Screens/BookingsScreen.php:316
+#: src/Admin/Screens/BookingsScreen.php:364
 #: src/Admin/Screens/ManifestScreen.php:330
 #: src/Admin/Screens/PaymentsScreen.php:265
 #: src/Admin/Screens/PaymentsScreen.php:366
@@ -100,8 +100,8 @@ msgstr "الجولة"
 msgid "Date"
 msgstr "التاريخ"
 
-#: src/Admin/ListTables/BookingsListTable.php:87
-#: src/Admin/Screens/BookingsScreen.php:307
+#: src/Admin/ListTables/BookingsListTable.php:89
+#: src/Admin/Screens/BookingsScreen.php:320
 #: src/Admin/Screens/DashboardScreen.php:159
 #: src/Admin/Screens/ReportsScreen.php:226
 #: src/Frontend/Widget.php:464
@@ -112,7 +112,7 @@ msgstr "التاريخ"
 msgid "Guests"
 msgstr "الضيوف"
 
-#: src/Admin/ListTables/BookingsListTable.php:88
+#: src/Admin/ListTables/BookingsListTable.php:90
 #: src/Admin/Screens/PaymentsScreen.php:230
 #: src/Frontend/BookingCard.php:328
 #: src/Frontend/BookingCard.php:375
@@ -125,8 +125,8 @@ msgstr "الضيوف"
 msgid "Total"
 msgstr "الإجمالي"
 
-#: src/Admin/ListTables/BookingsListTable.php:89
-#: src/Admin/Screens/BookingsScreen.php:496
+#: src/Admin/ListTables/BookingsListTable.php:91
+#: src/Admin/Screens/BookingsScreen.php:545
 #: src/Admin/Screens/CouponsScreen.php:93
 #: src/Admin/Screens/CouponsScreen.php:187
 #: src/Admin/Screens/ManifestScreen.php:367
@@ -138,16 +138,16 @@ msgstr "الإجمالي"
 msgid "Status"
 msgstr "الحالة"
 
-#: src/Admin/ListTables/BookingsListTable.php:90
-#: src/Admin/ListTables/BookingsListTable.php:189
-#: src/Admin/Screens/BookingsScreen.php:397
-#: src/Admin/Screens/BookingsScreen.php:401
+#: src/Admin/ListTables/BookingsListTable.php:92
+#: src/Admin/ListTables/BookingsListTable.php:195
+#: src/Admin/Screens/BookingsScreen.php:410
+#: src/Admin/Screens/BookingsScreen.php:414
 #: src/Admin/Screens/ReportsScreen.php:152
 #: src/Services/Privacy.php:158
 msgid "Source"
 msgstr "المصدر"
 
-#: src/Admin/ListTables/BookingsListTable.php:114
+#: src/Admin/ListTables/BookingsListTable.php:116
 #: src/Admin/Screens/CouponsScreen.php:193
 #: src/Admin/Screens/OffersScreen.php:292
 #: src/Admin/Screens/ToolsScreen.php:395
@@ -157,16 +157,22 @@ msgstr "المصدر"
 msgid "Cancel"
 msgstr "إلغاء"
 
-#: src/Admin/ListTables/BookingsListTable.php:115
-#: src/Admin/Screens/BookingsScreen.php:469
+#: src/Admin/ListTables/BookingsListTable.php:117
+#: src/Admin/Screens/BookingsScreen.php:482
 msgid "Erase guest data"
 msgstr "مسح بيانات الضيف"
 
-#: src/Admin/ListTables/BookingsListTable.php:128
+#: src/Admin/ListTables/BookingsListTable.php:120
+#: src/Admin/ListTables/BookingsListTable.php:237
+#: src/Admin/Screens/BookingsScreen.php:493
+msgid "Delete permanently"
+msgstr "حذف نهائي"
+
+#: src/Admin/ListTables/BookingsListTable.php:134
 msgid "All"
 msgstr "الكل"
 
-#: src/Admin/ListTables/BookingsListTable.php:182
+#: src/Admin/ListTables/BookingsListTable.php:188
 #: src/Admin/Screens/CalendarScreen.php:176
 #: src/Admin/Screens/CouponsScreen.php:102
 #: src/Admin/Screens/ManifestScreen.php:335
@@ -174,7 +180,7 @@ msgid "All tours"
 msgstr "كل الجولات"
 
 #. translators: %s: price basis, e.g. per person.
-#: src/Admin/ListTables/BookingsListTable.php:187
+#: src/Admin/ListTables/BookingsListTable.php:193
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:705
 #: src/Admin/Screens/CouponsScreen.php:179
 #: src/Admin/Screens/OffersScreen.php:216
@@ -187,45 +193,57 @@ msgstr "كل الجولات"
 msgid "From"
 msgstr "من"
 
-#: src/Admin/ListTables/BookingsListTable.php:188
+#: src/Admin/ListTables/BookingsListTable.php:194
 #: src/Admin/Screens/ReportsScreen.php:86
 msgid "to"
 msgstr "إلى"
 
-#: src/Admin/ListTables/BookingsListTable.php:189
+#: src/Admin/ListTables/BookingsListTable.php:195
 msgid "All sources"
 msgstr "كل المصادر"
 
-#: src/Admin/ListTables/BookingsListTable.php:194
-#: src/Admin/Screens/BookingsScreen.php:409
+#: src/Admin/ListTables/BookingsListTable.php:200
+#: src/Admin/Screens/BookingsScreen.php:422
 #: src/Services/Privacy.php:156
 msgid "Payment method"
 msgstr "طريقة الدفع"
 
-#: src/Admin/ListTables/BookingsListTable.php:194
+#: src/Admin/ListTables/BookingsListTable.php:200
 msgid "All payment methods"
 msgstr "كل طرق الدفع"
 
-#: src/Admin/ListTables/BookingsListTable.php:199
+#: src/Admin/ListTables/BookingsListTable.php:205
 msgid "Filter"
 msgstr "تصفية"
 
-#: src/Admin/ListTables/BookingsListTable.php:200
+#: src/Admin/ListTables/BookingsListTable.php:206
 msgid "Export CSV"
 msgstr "تصدير CSV"
 
 #. translators: %s: booking reference.
-#: src/Admin/ListTables/BookingsListTable.php:211
+#: src/Admin/ListTables/BookingsListTable.php:217
 #, php-format
 msgid "Select %s"
 msgstr "تحديد %s"
 
-#: src/Admin/ListTables/BookingsListTable.php:231
+#: src/Admin/ListTables/BookingsListTable.php:230
+#: src/Admin/Screens/CalendarScreen.php:249
+#: src/Admin/Screens/PaymentsScreen.php:120
+msgid "Open"
+msgstr "فتح"
+
+#. translators: %s: booking reference.
+#: src/Admin/ListTables/BookingsListTable.php:236
+#, php-format
+msgid "Delete booking %s permanently"
+msgstr "حذف الحجز %s نهائيًا"
+
+#: src/Admin/ListTables/BookingsListTable.php:252
 msgid "Erased"
 msgstr "تم المسح"
 
 #. translators: %d: number of vehicles.
-#: src/Admin/ListTables/BookingsListTable.php:262
+#: src/Admin/ListTables/BookingsListTable.php:283
 #: src/Admin/Screens/CheckInScreen.php:154
 #: src/Admin/Screens/ManifestScreen.php:376
 #: templates/front/confirmation.php:77
@@ -239,7 +257,7 @@ msgstr[3] "%d مركبات"
 msgstr[4] "%d مركبة"
 msgstr[5] "%d مركبة"
 
-#: src/Admin/ListTables/BookingsListTable.php:272
+#: src/Admin/ListTables/BookingsListTable.php:293
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:206
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:558
 #: src/Frontend/Widget.php:444
@@ -247,12 +265,12 @@ msgid "On request"
 msgstr "عند الطلب"
 
 #. translators: %s: amount still to pay.
-#: src/Admin/ListTables/BookingsListTable.php:277
+#: src/Admin/ListTables/BookingsListTable.php:298
 #, php-format
 msgid "Due %s"
 msgstr "المتبقي %s"
 
-#: src/Admin/ListTables/BookingsListTable.php:311
+#: src/Admin/ListTables/BookingsListTable.php:332
 msgid "No bookings found."
 msgstr "لم يتم العثور على حجوزات."
 
@@ -637,7 +655,7 @@ msgid "The pickup time guests see comes from the session they book, not from the
 msgstr "موعد الاستلام الذي يراه الضيوف مأخوذ من الفترة التي يحجزونها، وليس من الجولة."
 
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:423
-#: src/Admin/Screens/BookingsScreen.php:376
+#: src/Admin/Screens/BookingsScreen.php:389
 #: src/Admin/Screens/OffersScreen.php:179
 #: src/Admin/Screens/ZonesScreen.php:144
 #: src/Admin/Screens/ZonesScreen.php:171
@@ -851,7 +869,7 @@ msgstr "الالتقاء عند نقطة الالتقاء"
 
 #. translators: %d: number of vehicles.
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:628
-#: src/Admin/Screens/BookingsScreen.php:315
+#: src/Admin/Screens/BookingsScreen.php:328
 #: src/Admin/Screens/CheckInScreen.php:155
 #: src/Admin/Screens/ManifestScreen.php:249
 #: src/Admin/Screens/ManifestScreen.php:377
@@ -943,14 +961,14 @@ msgid "Close a date range (for example a holiday or when you are fully booked), 
 msgstr "أغلق نطاقاً من التواريخ (مثلاً في عطلة أو عند اكتمال الحجوزات)، أو غيّر أسعاره بنسبة مئوية. تظهر الفترات المضافة حديثاً هنا بعد الحفظ."
 
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:706
-#: src/Admin/Screens/BookingsScreen.php:495
+#: src/Admin/Screens/BookingsScreen.php:544
 msgid "To"
 msgstr "إلى"
 
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:707
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:727
-#: src/Admin/Screens/BookingsScreen.php:305
-#: src/Admin/Screens/BookingsScreen.php:353
+#: src/Admin/Screens/BookingsScreen.php:318
+#: src/Admin/Screens/BookingsScreen.php:366
 #: src/Admin/Screens/DashboardScreen.php:157
 #: src/Frontend/Widget.php:463
 #: src/Services/Notifications/MergeTags.php:105
@@ -1024,7 +1042,7 @@ msgid "Move down"
 msgstr "نقل لأسفل"
 
 #: src/Admin/Screens/BookingsScreen.php:89
-#: src/Admin/Screens/BookingsScreen.php:212
+#: src/Admin/Screens/BookingsScreen.php:225
 #: src/Admin/Screens/DashboardScreen.php:158
 #: src/Admin/Screens/ReportsScreen.php:163
 #: src/Admin/Screens/ReportsScreen.php:185
@@ -1071,8 +1089,26 @@ msgstr "تحويل بنكي"
 msgid "Pay on arrival"
 msgstr "الدفع عند الوصول"
 
+#: src/Admin/Screens/BookingsScreen.php:178
+#: src/Admin/Screens/BookingsScreen.php:632
+#: src/Rest/AdminController.php:315
+msgid "Only administrators can delete bookings."
+msgstr "يمكن للمسؤولين فقط حذف الحجوزات."
+
 #. translators: %d: number of bookings.
-#: src/Admin/Screens/BookingsScreen.php:184
+#: src/Admin/Screens/BookingsScreen.php:186
+#, php-format
+msgid "%d booking deleted permanently."
+msgid_plural "%d bookings deleted permanently."
+msgstr[0] "لم يُحذف أي حجز (%d)."
+msgstr[1] "تم حذف حجز واحد نهائيًا."
+msgstr[2] "تم حذف حجزين نهائيًا."
+msgstr[3] "تم حذف %d حجوزات نهائيًا."
+msgstr[4] "تم حذف %d حجزًا نهائيًا."
+msgstr[5] "تم حذف %d حجز نهائيًا."
+
+#. translators: %d: number of bookings.
+#: src/Admin/Screens/BookingsScreen.php:197
 #, php-format
 msgid "Guest data erased from %d booking."
 msgid_plural "Guest data erased from %d bookings."
@@ -1084,7 +1120,7 @@ msgstr[4] "تم مسح بيانات الضيوف من %d حجزًا."
 msgstr[5] "تم مسح بيانات الضيوف من %d حجز."
 
 #. translators: %d: number of bookings.
-#: src/Admin/Screens/BookingsScreen.php:186
+#: src/Admin/Screens/BookingsScreen.php:199
 #, php-format
 msgid "%d booking cancelled."
 msgid_plural "%d bookings cancelled."
@@ -1095,66 +1131,66 @@ msgstr[3] "تم إلغاء %d حجوزات."
 msgstr[4] "تم إلغاء %d حجزًا."
 msgstr[5] "تم إلغاء %d حجز."
 
-#: src/Admin/Screens/BookingsScreen.php:196
-#: src/Admin/Screens/BookingsScreen.php:663
+#: src/Admin/Screens/BookingsScreen.php:209
+#: src/Admin/Screens/BookingsScreen.php:730
 msgid "You do not have permission to manage bookings."
 msgstr "ليست لديك صلاحية إدارة الحجوزات."
 
-#: src/Admin/Screens/BookingsScreen.php:207
+#: src/Admin/Screens/BookingsScreen.php:220
 msgid "Booking not found"
 msgstr "الحجز غير موجود"
 
-#: src/Admin/Screens/BookingsScreen.php:219
+#: src/Admin/Screens/BookingsScreen.php:232
 msgid "Search bookings"
 msgstr "البحث في الحجوزات"
 
 #. translators: %s: booking reference.
-#: src/Admin/Screens/BookingsScreen.php:258
+#: src/Admin/Screens/BookingsScreen.php:271
 #, php-format
 msgid "Booking %s"
 msgstr "الحجز %s"
 
-#: src/Admin/Screens/BookingsScreen.php:263
+#: src/Admin/Screens/BookingsScreen.php:276
 msgid "All bookings"
 msgstr "كل الحجوزات"
 
-#: src/Admin/Screens/BookingsScreen.php:269
+#: src/Admin/Screens/BookingsScreen.php:282
 msgid "Confirm"
 msgstr "تأكيد"
 
-#: src/Admin/Screens/BookingsScreen.php:270
+#: src/Admin/Screens/BookingsScreen.php:283
 msgid "Mark arrived"
 msgstr "تسجيل الوصول"
 
-#: src/Admin/Screens/BookingsScreen.php:271
+#: src/Admin/Screens/BookingsScreen.php:284
 msgid "Mark no-show"
 msgstr "تسجيل عدم الحضور"
 
-#: src/Admin/Screens/BookingsScreen.php:272
+#: src/Admin/Screens/BookingsScreen.php:285
 msgid "Undo check-in"
 msgstr "التراجع عن تسجيل الحضور"
 
-#: src/Admin/Screens/BookingsScreen.php:273
+#: src/Admin/Screens/BookingsScreen.php:286
 msgid "Cancel booking"
 msgstr "إلغاء الحجز"
 
-#: src/Admin/Screens/BookingsScreen.php:277
+#: src/Admin/Screens/BookingsScreen.php:290
 msgid "Cancel this booking? The guest is emailed."
 msgstr "هل تريد إلغاء هذا الحجز؟ سيتم إبلاغ الضيف بالبريد الإلكتروني."
 
-#: src/Admin/Screens/BookingsScreen.php:291
+#: src/Admin/Screens/BookingsScreen.php:304
 msgid "Email the confirmation again"
 msgstr "إعادة إرسال رسالة التأكيد"
 
-#: src/Admin/Screens/BookingsScreen.php:294
+#: src/Admin/Screens/BookingsScreen.php:307
 msgid "Guest’s booking page"
 msgstr "صفحة حجز الضيف"
 
-#: src/Admin/Screens/BookingsScreen.php:299
+#: src/Admin/Screens/BookingsScreen.php:312
 msgid "Trip"
 msgstr "الرحلة"
 
-#: src/Admin/Screens/BookingsScreen.php:309
+#: src/Admin/Screens/BookingsScreen.php:322
 #: src/Admin/Screens/ManifestScreen.php:233
 #: src/Admin/Screens/ManifestScreen.php:364
 #: src/Admin/Screens/ZonesScreen.php:76
@@ -1166,53 +1202,53 @@ msgstr "الرحلة"
 msgid "Pickup"
 msgstr "الاستلام"
 
-#: src/Admin/Screens/BookingsScreen.php:320
+#: src/Admin/Screens/BookingsScreen.php:333
 #: templates/front/booking-widget.php:178
 msgid "Extras"
 msgstr "إضافات"
 
-#: src/Admin/Screens/BookingsScreen.php:324
+#: src/Admin/Screens/BookingsScreen.php:337
 #: src/Admin/Screens/OffersScreen.php:108
 #: src/Admin/Screens/ReportsScreen.php:184
 #: src/Services/QuoteService.php:204
 msgid "Offer"
 msgstr "عرض"
 
-#: src/Admin/Screens/BookingsScreen.php:328
+#: src/Admin/Screens/BookingsScreen.php:341
 msgid "Coupon"
 msgstr "قسيمة"
 
-#: src/Admin/Screens/BookingsScreen.php:332
+#: src/Admin/Screens/BookingsScreen.php:345
 #: src/Settings/Settings.php:530
 msgid "Reminder"
 msgstr "تذكير"
 
-#: src/Admin/Screens/BookingsScreen.php:340
+#: src/Admin/Screens/BookingsScreen.php:353
 #: src/Admin/Screens/ManifestScreen.php:234
 #: src/Admin/Screens/ManifestScreen.php:365
 msgid "Vehicle / guide"
 msgstr "المركبة / المرشد"
 
-#: src/Admin/Screens/BookingsScreen.php:342
+#: src/Admin/Screens/BookingsScreen.php:355
 msgid "Save"
 msgstr "حفظ"
 
-#: src/Admin/Screens/BookingsScreen.php:346
+#: src/Admin/Screens/BookingsScreen.php:359
 msgid "Change date or session"
 msgstr "تغيير التاريخ أو الفترة"
 
-#: src/Admin/Screens/BookingsScreen.php:359
+#: src/Admin/Screens/BookingsScreen.php:372
 msgid "Move and email the guest"
 msgstr "نقل الحجز وإبلاغ الضيف"
 
 #. translators: %s: date.
-#: src/Admin/Screens/BookingsScreen.php:371
+#: src/Admin/Screens/BookingsScreen.php:384
 #, php-format
 msgid "Personal data erased on %s."
 msgstr "تم مسح البيانات الشخصية في %s."
 
-#: src/Admin/Screens/BookingsScreen.php:378
-#: src/Admin/Screens/BookingsScreen.php:494
+#: src/Admin/Screens/BookingsScreen.php:391
+#: src/Admin/Screens/BookingsScreen.php:543
 #: src/Services/LlmsTxt.php:132
 #: src/Services/Privacy.php:147
 #: src/Settings/Settings.php:72
@@ -1220,7 +1256,7 @@ msgstr "تم مسح البيانات الشخصية في %s."
 msgid "Email"
 msgstr "البريد الإلكتروني"
 
-#: src/Admin/Screens/BookingsScreen.php:380
+#: src/Admin/Screens/BookingsScreen.php:393
 #: src/Admin/Screens/ManifestScreen.php:230
 #: src/Services/LlmsTxt.php:131
 #: src/Services/Privacy.php:148
@@ -1229,107 +1265,119 @@ msgstr "البريد الإلكتروني"
 msgid "Phone"
 msgstr "الهاتف"
 
-#: src/Admin/Screens/BookingsScreen.php:383
+#: src/Admin/Screens/BookingsScreen.php:396
 #: src/Services/Privacy.php:149
 msgid "Nationality"
 msgstr "الجنسية"
 
-#: src/Admin/Screens/BookingsScreen.php:387
+#: src/Admin/Screens/BookingsScreen.php:400
 msgid "Requests"
 msgstr "الطلبات"
 
-#: src/Admin/Screens/BookingsScreen.php:390
+#: src/Admin/Screens/BookingsScreen.php:403
 msgid "Marketing emails"
 msgstr "رسائل تسويقية"
 
-#: src/Admin/Screens/BookingsScreen.php:391
+#: src/Admin/Screens/BookingsScreen.php:404
 #: src/Services/Privacy.php:152
 msgid "Yes"
 msgstr "نعم"
 
-#: src/Admin/Screens/BookingsScreen.php:391
+#: src/Admin/Screens/BookingsScreen.php:404
 #: src/Services/Privacy.php:152
 msgid "No"
 msgstr "لا"
 
-#: src/Admin/Screens/BookingsScreen.php:399
+#: src/Admin/Screens/BookingsScreen.php:412
 msgid "Booked"
 msgstr "تاريخ الحجز"
 
-#: src/Admin/Screens/BookingsScreen.php:417
+#: src/Admin/Screens/BookingsScreen.php:430
 msgid "Send a quote"
 msgstr "إرسال عرض سعر"
 
 #. translators: %s: currency code.
-#: src/Admin/Screens/BookingsScreen.php:425
+#: src/Admin/Screens/BookingsScreen.php:438
 #, php-format
 msgid "Price (%s)"
 msgstr "السعر (%s)"
 
-#: src/Admin/Screens/BookingsScreen.php:429
+#: src/Admin/Screens/BookingsScreen.php:442
 msgid "Message"
 msgstr "الرسالة"
 
-#: src/Admin/Screens/BookingsScreen.php:431
+#: src/Admin/Screens/BookingsScreen.php:444
 msgid "Send quote with payment link"
 msgstr "إرسال عرض السعر مع رابط الدفع"
 
-#: src/Admin/Screens/BookingsScreen.php:436
+#: src/Admin/Screens/BookingsScreen.php:449
 #: src/Admin/Screens/PaymentsScreen.php:63
 #: src/Admin/Screens/PaymentsScreen.php:108
 #: src/Settings/Settings.php:37
 msgid "Payments"
 msgstr "المدفوعات"
 
-#: src/Admin/Screens/BookingsScreen.php:439
+#: src/Admin/Screens/BookingsScreen.php:452
 msgid "Internal notes"
 msgstr "ملاحظات داخلية"
 
-#: src/Admin/Screens/BookingsScreen.php:447
+#: src/Admin/Screens/BookingsScreen.php:460
 msgid "Internal note"
 msgstr "ملاحظة داخلية"
 
-#: src/Admin/Screens/BookingsScreen.php:448
+#: src/Admin/Screens/BookingsScreen.php:461
 msgid "Only staff see notes."
 msgstr "الملاحظات يراها الموظفون فقط."
 
-#: src/Admin/Screens/BookingsScreen.php:449
+#: src/Admin/Screens/BookingsScreen.php:462
 msgid "Add note"
 msgstr "إضافة ملاحظة"
 
-#: src/Admin/Screens/BookingsScreen.php:454
+#: src/Admin/Screens/BookingsScreen.php:467
 msgid "Timeline"
 msgstr "السجل الزمني"
 
-#: src/Admin/Screens/BookingsScreen.php:463
+#: src/Admin/Screens/BookingsScreen.php:476
 msgid "Personal data"
 msgstr "البيانات الشخصية"
 
-#: src/Admin/Screens/BookingsScreen.php:464
+#: src/Admin/Screens/BookingsScreen.php:477
 msgid "Erase this guest’s name, email, phone, requests, hotel and payment screenshots? This cannot be undone."
 msgstr "هل تريد مسح اسم الضيف وبريده الإلكتروني وهاتفه وطلباته والفندق ولقطات شاشة الدفع؟ لا يمكن التراجع عن ذلك."
 
-#: src/Admin/Screens/BookingsScreen.php:468
+#: src/Admin/Screens/BookingsScreen.php:481
 msgid "Removes the guest’s personal data. The booking, its amounts and dates stay for reports."
 msgstr "يمسح البيانات الشخصية للضيف. يبقى الحجز ومبالغه وتواريخه للتقارير."
 
-#: src/Admin/Screens/BookingsScreen.php:483
+#: src/Admin/Screens/BookingsScreen.php:487
+msgid "Delete booking"
+msgstr "حذف الحجز"
+
+#: src/Admin/Screens/BookingsScreen.php:492
+msgid "For test bookings and mistakes: removes the booking and everything that belongs to it, also from reports. To keep the amounts for reports, cancel the booking or erase the guest data instead."
+msgstr "للحجوزات التجريبية والأخطاء: يحذف الحجز وكل ما يتعلق به، ومن التقارير أيضًا. للاحتفاظ بالمبالغ في التقارير، ألغِ الحجز أو امسح بيانات الضيف بدلًا من ذلك."
+
+#: src/Admin/Screens/BookingsScreen.php:503
+msgid "Delete this booking permanently? Its trip, payments, payment screenshots, email log and timeline are removed and cannot be restored, and reports will no longer count it. Nobody is emailed."
+msgstr "حذف هذا الحجز نهائيًا؟ ستُحذف الرحلة والمدفوعات ولقطات الدفع وسجل البريد والجدول الزمني ولا يمكن استعادتها، ولن تحتسبه التقارير بعد الآن. لن يُرسل بريد لأحد."
+
+#: src/Admin/Screens/BookingsScreen.php:532
 #: src/Admin/Screens/EmailsScreen.php:49
 #: src/Admin/Screens/EmailsScreen.php:65
 #: src/Settings/Settings.php:38
 msgid "Emails"
 msgstr "رسائل البريد الإلكتروني"
 
-#: src/Admin/Screens/BookingsScreen.php:485
+#: src/Admin/Screens/BookingsScreen.php:534
 msgid "No emails yet."
 msgstr "لا توجد رسائل بعد."
 
-#: src/Admin/Screens/BookingsScreen.php:493
-#: src/Admin/Screens/BookingsScreen.php:506
+#: src/Admin/Screens/BookingsScreen.php:542
+#: src/Admin/Screens/BookingsScreen.php:555
 msgid "Sent"
 msgstr "تم الإرسال"
 
-#: src/Admin/Screens/BookingsScreen.php:497
+#: src/Admin/Screens/BookingsScreen.php:546
 #: src/Admin/Screens/CouponsScreen.php:94
 #: src/Admin/Screens/OffersScreen.php:114
 #: src/Admin/Screens/PaymentsScreen.php:157
@@ -1338,50 +1386,56 @@ msgstr "تم الإرسال"
 msgid "Actions"
 msgstr "الإجراءات"
 
-#: src/Admin/Screens/BookingsScreen.php:506
+#: src/Admin/Screens/BookingsScreen.php:555
 #: src/Admin/Screens/PaymentsScreen.php:526
 #: src/Admin/Screens/ToolsScreen.php:224
 msgid "Failed"
 msgstr "فشل"
 
-#: src/Admin/Screens/BookingsScreen.php:514
+#: src/Admin/Screens/BookingsScreen.php:563
 msgid "Resend"
 msgstr "إعادة الإرسال"
 
-#: src/Admin/Screens/BookingsScreen.php:532
+#: src/Admin/Screens/BookingsScreen.php:581
 msgid "Booking updated."
 msgstr "تم تحديث الحجز."
 
-#: src/Admin/Screens/BookingsScreen.php:544
+#: src/Admin/Screens/BookingsScreen.php:593
 #: src/Admin/Screens/CalendarScreen.php:66
 msgid "Booking moved. The guest was emailed."
 msgstr "تم نقل الحجز وإبلاغ الضيف بالبريد الإلكتروني."
 
-#: src/Admin/Screens/BookingsScreen.php:556
+#: src/Admin/Screens/BookingsScreen.php:605
 msgid "Quote sent with the payment link."
 msgstr "تم إرسال عرض السعر مع رابط الدفع."
 
-#: src/Admin/Screens/BookingsScreen.php:565
+#: src/Admin/Screens/BookingsScreen.php:614
 msgid "Note added."
 msgstr "تمت إضافة الملاحظة."
 
-#: src/Admin/Screens/BookingsScreen.php:574
+#: src/Admin/Screens/BookingsScreen.php:623
 msgid "Vehicle saved."
 msgstr "تم حفظ المركبة."
 
-#: src/Admin/Screens/BookingsScreen.php:582
+#. translators: %s: booking reference.
+#: src/Admin/Screens/BookingsScreen.php:640
+#, php-format
+msgid "Booking %s deleted permanently."
+msgstr "تم حذف الحجز %s نهائيًا."
+
+#: src/Admin/Screens/BookingsScreen.php:649
 msgid "Guest data erased."
 msgstr "تم مسح بيانات الضيف."
 
-#: src/Admin/Screens/BookingsScreen.php:604
+#: src/Admin/Screens/BookingsScreen.php:671
 msgid "The email could not be sent. Check the site’s mail setup (an SMTP plugin is recommended)."
 msgstr "تعذّر إرسال البريد الإلكتروني. تحقّق من إعدادات البريد في الموقع (يُنصح باستخدام إضافة SMTP)."
 
-#: src/Admin/Screens/BookingsScreen.php:604
+#: src/Admin/Screens/BookingsScreen.php:671
 msgid "Email sent."
 msgstr "تم إرسال البريد الإلكتروني."
 
-#: src/Admin/Screens/BookingsScreen.php:612
+#: src/Admin/Screens/BookingsScreen.php:679
 msgid "You do not have permission to export bookings."
 msgstr "ليست لديك صلاحية تصدير الحجوزات."
 
@@ -1447,11 +1501,6 @@ msgstr "إغلاق اليوم"
 #, php-format
 msgid "%1$d bk · %2$d pax"
 msgstr "%1$d حجز · %2$d ضيف"
-
-#: src/Admin/Screens/CalendarScreen.php:249
-#: src/Admin/Screens/PaymentsScreen.php:120
-msgid "Open"
-msgstr "فتح"
 
 #: src/Admin/Screens/CalendarScreen.php:249
 #: src/Frontend/TourOutputs.php:360
@@ -3590,11 +3639,11 @@ msgstr[5] "شخص"
 msgid "about {amount}"
 msgstr "حوالي {amount}"
 
-#: src/Frontend/Theme.php:115
+#: src/Frontend/Theme.php:153
 msgid "Accent colour and its text (buttons)"
 msgstr "اللون المميز ونصه (الأزرار)"
 
-#: src/Frontend/Theme.php:116
+#: src/Frontend/Theme.php:154
 msgid "Text colour and panel background"
 msgstr "لون النص وخلفية اللوحة"
 
@@ -4651,12 +4700,13 @@ msgid "All Tours"
 msgstr "كل الجولات"
 
 #: src/Rest/AdminController.php:248
-#: src/Rest/AdminController.php:351
+#: src/Rest/AdminController.php:365
 #: src/Rest/PaymentsController.php:249
 #: src/Rest/PublicController.php:428
-#: src/Services/BookingActions.php:78
-#: src/Services/BookingActions.php:109
-#: src/Services/BookingActions.php:257
+#: src/Services/BookingActions.php:79
+#: src/Services/BookingActions.php:110
+#: src/Services/BookingActions.php:258
+#: src/Services/BookingActions.php:320
 #: src/Services/PaymentService.php:467
 #: src/Services/PaymentService.php:515
 msgid "Booking not found."
@@ -4674,17 +4724,17 @@ msgstr "يرجى إدخال اسم الضيف."
 msgid "Guest details changed through the REST API."
 msgstr "تم تغيير بيانات الضيف عبر REST API."
 
-#: src/Rest/AdminController.php:387
+#: src/Rest/AdminController.php:401
 #: src/Rest/PublicController.php:464
 #: src/Services/BookingService.php:63
 msgid "This tour could not be found."
 msgstr "تعذّر العثور على هذه الجولة."
 
-#: src/Rest/AdminController.php:392
+#: src/Rest/AdminController.php:406
 msgid "Closed from the calendar"
 msgstr "مغلق من التقويم"
 
-#: src/Rest/AdminController.php:397
+#: src/Rest/AdminController.php:411
 msgid "This date is closed by a date range in the tour’s Booking settings › Rules. Change it there."
 msgstr "هذا التاريخ مغلق بفترة تواريخ في إعدادات الحجز › القواعد للجولة. غيّره من هناك."
 
@@ -4718,79 +4768,79 @@ msgstr "تعذّر إرسال طلبك."
 msgid "Please complete the security check."
 msgstr "يرجى إكمال التحقق الأمني."
 
-#: src/Roles/Capabilities.php:73
+#: src/Roles/Capabilities.php:76
 msgid "Booking manager"
 msgstr "مدير الحجوزات"
 
-#: src/Roles/Capabilities.php:77
+#: src/Roles/Capabilities.php:80
 msgid "Tour guide"
 msgstr "مرشد سياحي"
 
-#: src/Services/BookingActions.php:81
+#: src/Services/BookingActions.php:82
 msgid "This change is not possible for the booking’s current status."
 msgstr "لا يمكن إجراء هذا التغيير في الحالة الحالية للحجز."
 
-#: src/Services/BookingActions.php:84
+#: src/Services/BookingActions.php:85
 msgid "Confirmed by staff."
 msgstr "تم التأكيد من قِبل الموظفين."
 
-#: src/Services/BookingActions.php:85
+#: src/Services/BookingActions.php:86
 msgid "Cancelled by staff."
 msgstr "تم الإلغاء من قِبل الموظفين."
 
-#: src/Services/BookingActions.php:86
+#: src/Services/BookingActions.php:87
 msgid "Guest arrived."
 msgstr "وصل الضيف."
 
-#: src/Services/BookingActions.php:87
+#: src/Services/BookingActions.php:88
 msgid "Guest did not show up."
 msgstr "لم يحضر الضيف."
 
-#: src/Services/BookingActions.php:88
+#: src/Services/BookingActions.php:89
 msgid "Check-in undone."
 msgstr "تم التراجع عن تسجيل الحضور."
 
-#: src/Services/BookingActions.php:92
+#: src/Services/BookingActions.php:93
 msgid "The booking was changed by someone else. Reload and try again."
 msgstr "قام شخص آخر بتغيير الحجز. أعد التحميل وحاول مرة أخرى."
 
-#: src/Services/BookingActions.php:112
+#: src/Services/BookingActions.php:113
 msgid "Cancelled or completed bookings cannot be moved."
 msgstr "لا يمكن نقل الحجوزات الملغاة أو المكتملة."
 
-#: src/Services/BookingActions.php:116
+#: src/Services/BookingActions.php:117
 msgid "Choose a valid date."
 msgstr "اختر تاريخاً صحيحاً."
 
-#: src/Services/BookingActions.php:127
+#: src/Services/BookingActions.php:128
 msgid "That session does not belong to this tour."
 msgstr "هذه الفترة لا تنتمي إلى هذه الجولة."
 
 #. translators: 1: old date and session, 2: new date and session.
-#: src/Services/BookingActions.php:151
+#: src/Services/BookingActions.php:152
 #, php-format
 msgid "moved from %1$s to %2$s."
 msgstr "نُقل من %1$s إلى %2$s."
 
-#: src/Services/BookingActions.php:177
+#: src/Services/BookingActions.php:178
 msgid "Only quote requests can be quoted."
 msgstr "يمكن إرسال عرض سعر لطلبات عروض الأسعار فقط."
 
-#: src/Services/BookingActions.php:183
+#: src/Services/BookingActions.php:184
 msgid "Enter the price."
 msgstr "أدخل السعر."
 
 #. translators: %s: quoted price.
-#: src/Services/BookingActions.php:202
+#: src/Services/BookingActions.php:203
 #, php-format
 msgid "Quote sent: %s."
 msgstr "تم إرسال عرض السعر: %s."
 
-#: src/Services/BookingActions.php:238
+#: src/Services/BookingActions.php:239
 msgid "Write a note first."
 msgstr "اكتب ملاحظة أولاً."
 
-#: src/Services/BookingActions.php:295
+#: src/Services/BookingActions.php:296
 msgid "Guest personal data erased."
 msgstr "تم مسح البيانات الشخصية للضيف."
 

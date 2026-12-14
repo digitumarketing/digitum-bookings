@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Digitum Bookings 0.9.9\n"
+"Project-Id-Version: Digitum Bookings 0.9.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/digitum-bookings\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T12:12:08+00:00\n"
+"POT-Creation-Date: 2026-12-14T16:09:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: digitum-bookings\n"
@@ -49,7 +49,7 @@ msgstr ""
 msgid "Digitum Bookings needs PHP %1$s or newer. This site runs PHP %2$s."
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:83
+#: src/Admin/ListTables/BookingsListTable.php:85
 #: src/Admin/Screens/ManifestScreen.php:228
 #: src/Admin/Screens/ManifestScreen.php:361
 #: src/Admin/Screens/PaymentsScreen.php:152
@@ -57,17 +57,17 @@ msgstr ""
 msgid "Booking"
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:84
-#: src/Admin/Screens/BookingsScreen.php:366
+#: src/Admin/ListTables/BookingsListTable.php:86
+#: src/Admin/Screens/BookingsScreen.php:379
 #: src/Admin/Screens/ManifestScreen.php:229
 #: src/Admin/Screens/ManifestScreen.php:362
 #: src/Admin/Screens/PaymentsScreen.php:153
 msgid "Guest"
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:85
-#: src/Admin/ListTables/BookingsListTable.php:181
-#: src/Admin/Screens/BookingsScreen.php:301
+#: src/Admin/ListTables/BookingsListTable.php:87
+#: src/Admin/ListTables/BookingsListTable.php:187
+#: src/Admin/Screens/BookingsScreen.php:314
 #: src/Admin/Screens/CalendarScreen.php:174
 #: src/Admin/Screens/ManifestScreen.php:333
 #: src/Admin/Screens/ReportsScreen.php:140
@@ -85,9 +85,9 @@ msgstr ""
 msgid "Tour"
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:86
-#: src/Admin/Screens/BookingsScreen.php:303
-#: src/Admin/Screens/BookingsScreen.php:351
+#: src/Admin/ListTables/BookingsListTable.php:88
+#: src/Admin/Screens/BookingsScreen.php:316
+#: src/Admin/Screens/BookingsScreen.php:364
 #: src/Admin/Screens/ManifestScreen.php:330
 #: src/Admin/Screens/PaymentsScreen.php:265
 #: src/Admin/Screens/PaymentsScreen.php:366
@@ -100,8 +100,8 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:87
-#: src/Admin/Screens/BookingsScreen.php:307
+#: src/Admin/ListTables/BookingsListTable.php:89
+#: src/Admin/Screens/BookingsScreen.php:320
 #: src/Admin/Screens/DashboardScreen.php:159
 #: src/Admin/Screens/ReportsScreen.php:226
 #: src/Frontend/Widget.php:464
@@ -112,7 +112,7 @@ msgstr ""
 msgid "Guests"
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:88
+#: src/Admin/ListTables/BookingsListTable.php:90
 #: src/Admin/Screens/PaymentsScreen.php:230
 #: src/Frontend/BookingCard.php:328
 #: src/Frontend/BookingCard.php:375
@@ -125,8 +125,8 @@ msgstr ""
 msgid "Total"
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:89
-#: src/Admin/Screens/BookingsScreen.php:496
+#: src/Admin/ListTables/BookingsListTable.php:91
+#: src/Admin/Screens/BookingsScreen.php:545
 #: src/Admin/Screens/CouponsScreen.php:93
 #: src/Admin/Screens/CouponsScreen.php:187
 #: src/Admin/Screens/ManifestScreen.php:367
@@ -138,16 +138,16 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:90
-#: src/Admin/ListTables/BookingsListTable.php:189
-#: src/Admin/Screens/BookingsScreen.php:397
-#: src/Admin/Screens/BookingsScreen.php:401
+#: src/Admin/ListTables/BookingsListTable.php:92
+#: src/Admin/ListTables/BookingsListTable.php:195
+#: src/Admin/Screens/BookingsScreen.php:410
+#: src/Admin/Screens/BookingsScreen.php:414
 #: src/Admin/Screens/ReportsScreen.php:152
 #: src/Services/Privacy.php:158
 msgid "Source"
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:114
+#: src/Admin/ListTables/BookingsListTable.php:116
 #: src/Admin/Screens/CouponsScreen.php:193
 #: src/Admin/Screens/OffersScreen.php:292
 #: src/Admin/Screens/ToolsScreen.php:395
@@ -157,16 +157,22 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:115
-#: src/Admin/Screens/BookingsScreen.php:469
+#: src/Admin/ListTables/BookingsListTable.php:117
+#: src/Admin/Screens/BookingsScreen.php:482
 msgid "Erase guest data"
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:128
+#: src/Admin/ListTables/BookingsListTable.php:120
+#: src/Admin/ListTables/BookingsListTable.php:237
+#: src/Admin/Screens/BookingsScreen.php:493
+msgid "Delete permanently"
+msgstr ""
+
+#: src/Admin/ListTables/BookingsListTable.php:134
 msgid "All"
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:182
+#: src/Admin/ListTables/BookingsListTable.php:188
 #: src/Admin/Screens/CalendarScreen.php:176
 #: src/Admin/Screens/CouponsScreen.php:102
 #: src/Admin/Screens/ManifestScreen.php:335
@@ -174,7 +180,7 @@ msgid "All tours"
 msgstr ""
 
 #. translators: %s: price basis, e.g. per person.
-#: src/Admin/ListTables/BookingsListTable.php:187
+#: src/Admin/ListTables/BookingsListTable.php:193
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:705
 #: src/Admin/Screens/CouponsScreen.php:179
 #: src/Admin/Screens/OffersScreen.php:216
@@ -187,45 +193,57 @@ msgstr ""
 msgid "From"
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:188
+#: src/Admin/ListTables/BookingsListTable.php:194
 #: src/Admin/Screens/ReportsScreen.php:86
 msgid "to"
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:189
+#: src/Admin/ListTables/BookingsListTable.php:195
 msgid "All sources"
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:194
-#: src/Admin/Screens/BookingsScreen.php:409
+#: src/Admin/ListTables/BookingsListTable.php:200
+#: src/Admin/Screens/BookingsScreen.php:422
 #: src/Services/Privacy.php:156
 msgid "Payment method"
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:194
+#: src/Admin/ListTables/BookingsListTable.php:200
 msgid "All payment methods"
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:199
+#: src/Admin/ListTables/BookingsListTable.php:205
 msgid "Filter"
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:200
+#: src/Admin/ListTables/BookingsListTable.php:206
 msgid "Export CSV"
 msgstr ""
 
 #. translators: %s: booking reference.
-#: src/Admin/ListTables/BookingsListTable.php:211
+#: src/Admin/ListTables/BookingsListTable.php:217
 #, php-format
 msgid "Select %s"
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:231
+#: src/Admin/ListTables/BookingsListTable.php:230
+#: src/Admin/Screens/CalendarScreen.php:249
+#: src/Admin/Screens/PaymentsScreen.php:120
+msgid "Open"
+msgstr ""
+
+#. translators: %s: booking reference.
+#: src/Admin/ListTables/BookingsListTable.php:236
+#, php-format
+msgid "Delete booking %s permanently"
+msgstr ""
+
+#: src/Admin/ListTables/BookingsListTable.php:252
 msgid "Erased"
 msgstr ""
 
 #. translators: %d: number of vehicles.
-#: src/Admin/ListTables/BookingsListTable.php:262
+#: src/Admin/ListTables/BookingsListTable.php:283
 #: src/Admin/Screens/CheckInScreen.php:154
 #: src/Admin/Screens/ManifestScreen.php:376
 #: templates/front/confirmation.php:77
@@ -235,7 +253,7 @@ msgid_plural "%d vehicles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/ListTables/BookingsListTable.php:272
+#: src/Admin/ListTables/BookingsListTable.php:293
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:206
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:558
 #: src/Frontend/Widget.php:444
@@ -243,12 +261,12 @@ msgid "On request"
 msgstr ""
 
 #. translators: %s: amount still to pay.
-#: src/Admin/ListTables/BookingsListTable.php:277
+#: src/Admin/ListTables/BookingsListTable.php:298
 #, php-format
 msgid "Due %s"
 msgstr ""
 
-#: src/Admin/ListTables/BookingsListTable.php:311
+#: src/Admin/ListTables/BookingsListTable.php:332
 msgid "No bookings found."
 msgstr ""
 
@@ -633,7 +651,7 @@ msgid "The pickup time guests see comes from the session they book, not from the
 msgstr ""
 
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:423
-#: src/Admin/Screens/BookingsScreen.php:376
+#: src/Admin/Screens/BookingsScreen.php:389
 #: src/Admin/Screens/OffersScreen.php:179
 #: src/Admin/Screens/ZonesScreen.php:144
 #: src/Admin/Screens/ZonesScreen.php:171
@@ -847,7 +865,7 @@ msgstr ""
 
 #. translators: %d: number of vehicles.
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:628
-#: src/Admin/Screens/BookingsScreen.php:315
+#: src/Admin/Screens/BookingsScreen.php:328
 #: src/Admin/Screens/CheckInScreen.php:155
 #: src/Admin/Screens/ManifestScreen.php:249
 #: src/Admin/Screens/ManifestScreen.php:377
@@ -939,14 +957,14 @@ msgid "Close a date range (for example a holiday or when you are fully booked), 
 msgstr ""
 
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:706
-#: src/Admin/Screens/BookingsScreen.php:495
+#: src/Admin/Screens/BookingsScreen.php:544
 msgid "To"
 msgstr ""
 
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:707
 #: src/Admin/MetaBoxes/BookingSettingsBox.php:727
-#: src/Admin/Screens/BookingsScreen.php:305
-#: src/Admin/Screens/BookingsScreen.php:353
+#: src/Admin/Screens/BookingsScreen.php:318
+#: src/Admin/Screens/BookingsScreen.php:366
 #: src/Admin/Screens/DashboardScreen.php:157
 #: src/Frontend/Widget.php:463
 #: src/Services/Notifications/MergeTags.php:105
@@ -1020,7 +1038,7 @@ msgid "Move down"
 msgstr ""
 
 #: src/Admin/Screens/BookingsScreen.php:89
-#: src/Admin/Screens/BookingsScreen.php:212
+#: src/Admin/Screens/BookingsScreen.php:225
 #: src/Admin/Screens/DashboardScreen.php:158
 #: src/Admin/Screens/ReportsScreen.php:163
 #: src/Admin/Screens/ReportsScreen.php:185
@@ -1067,8 +1085,22 @@ msgstr ""
 msgid "Pay on arrival"
 msgstr ""
 
+#: src/Admin/Screens/BookingsScreen.php:178
+#: src/Admin/Screens/BookingsScreen.php:632
+#: src/Rest/AdminController.php:315
+msgid "Only administrators can delete bookings."
+msgstr ""
+
 #. translators: %d: number of bookings.
-#: src/Admin/Screens/BookingsScreen.php:184
+#: src/Admin/Screens/BookingsScreen.php:186
+#, php-format
+msgid "%d booking deleted permanently."
+msgid_plural "%d bookings deleted permanently."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of bookings.
+#: src/Admin/Screens/BookingsScreen.php:197
 #, php-format
 msgid "Guest data erased from %d booking."
 msgid_plural "Guest data erased from %d bookings."
@@ -1076,73 +1108,73 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of bookings.
-#: src/Admin/Screens/BookingsScreen.php:186
+#: src/Admin/Screens/BookingsScreen.php:199
 #, php-format
 msgid "%d booking cancelled."
 msgid_plural "%d bookings cancelled."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Screens/BookingsScreen.php:196
-#: src/Admin/Screens/BookingsScreen.php:663
+#: src/Admin/Screens/BookingsScreen.php:209
+#: src/Admin/Screens/BookingsScreen.php:730
 msgid "You do not have permission to manage bookings."
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:207
+#: src/Admin/Screens/BookingsScreen.php:220
 msgid "Booking not found"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:219
+#: src/Admin/Screens/BookingsScreen.php:232
 msgid "Search bookings"
 msgstr ""
 
 #. translators: %s: booking reference.
-#: src/Admin/Screens/BookingsScreen.php:258
+#: src/Admin/Screens/BookingsScreen.php:271
 #, php-format
 msgid "Booking %s"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:263
+#: src/Admin/Screens/BookingsScreen.php:276
 msgid "All bookings"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:269
+#: src/Admin/Screens/BookingsScreen.php:282
 msgid "Confirm"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:270
+#: src/Admin/Screens/BookingsScreen.php:283
 msgid "Mark arrived"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:271
+#: src/Admin/Screens/BookingsScreen.php:284
 msgid "Mark no-show"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:272
+#: src/Admin/Screens/BookingsScreen.php:285
 msgid "Undo check-in"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:273
+#: src/Admin/Screens/BookingsScreen.php:286
 msgid "Cancel booking"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:277
+#: src/Admin/Screens/BookingsScreen.php:290
 msgid "Cancel this booking? The guest is emailed."
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:291
+#: src/Admin/Screens/BookingsScreen.php:304
 msgid "Email the confirmation again"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:294
+#: src/Admin/Screens/BookingsScreen.php:307
 msgid "Guest’s booking page"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:299
+#: src/Admin/Screens/BookingsScreen.php:312
 msgid "Trip"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:309
+#: src/Admin/Screens/BookingsScreen.php:322
 #: src/Admin/Screens/ManifestScreen.php:233
 #: src/Admin/Screens/ManifestScreen.php:364
 #: src/Admin/Screens/ZonesScreen.php:76
@@ -1154,53 +1186,53 @@ msgstr ""
 msgid "Pickup"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:320
+#: src/Admin/Screens/BookingsScreen.php:333
 #: templates/front/booking-widget.php:178
 msgid "Extras"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:324
+#: src/Admin/Screens/BookingsScreen.php:337
 #: src/Admin/Screens/OffersScreen.php:108
 #: src/Admin/Screens/ReportsScreen.php:184
 #: src/Services/QuoteService.php:204
 msgid "Offer"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:328
+#: src/Admin/Screens/BookingsScreen.php:341
 msgid "Coupon"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:332
+#: src/Admin/Screens/BookingsScreen.php:345
 #: src/Settings/Settings.php:530
 msgid "Reminder"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:340
+#: src/Admin/Screens/BookingsScreen.php:353
 #: src/Admin/Screens/ManifestScreen.php:234
 #: src/Admin/Screens/ManifestScreen.php:365
 msgid "Vehicle / guide"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:342
+#: src/Admin/Screens/BookingsScreen.php:355
 msgid "Save"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:346
+#: src/Admin/Screens/BookingsScreen.php:359
 msgid "Change date or session"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:359
+#: src/Admin/Screens/BookingsScreen.php:372
 msgid "Move and email the guest"
 msgstr ""
 
 #. translators: %s: date.
-#: src/Admin/Screens/BookingsScreen.php:371
+#: src/Admin/Screens/BookingsScreen.php:384
 #, php-format
 msgid "Personal data erased on %s."
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:378
-#: src/Admin/Screens/BookingsScreen.php:494
+#: src/Admin/Screens/BookingsScreen.php:391
+#: src/Admin/Screens/BookingsScreen.php:543
 #: src/Services/LlmsTxt.php:132
 #: src/Services/Privacy.php:147
 #: src/Settings/Settings.php:72
@@ -1208,7 +1240,7 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:380
+#: src/Admin/Screens/BookingsScreen.php:393
 #: src/Admin/Screens/ManifestScreen.php:230
 #: src/Services/LlmsTxt.php:131
 #: src/Services/Privacy.php:148
@@ -1217,107 +1249,119 @@ msgstr ""
 msgid "Phone"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:383
+#: src/Admin/Screens/BookingsScreen.php:396
 #: src/Services/Privacy.php:149
 msgid "Nationality"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:387
+#: src/Admin/Screens/BookingsScreen.php:400
 msgid "Requests"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:390
+#: src/Admin/Screens/BookingsScreen.php:403
 msgid "Marketing emails"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:391
+#: src/Admin/Screens/BookingsScreen.php:404
 #: src/Services/Privacy.php:152
 msgid "Yes"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:391
+#: src/Admin/Screens/BookingsScreen.php:404
 #: src/Services/Privacy.php:152
 msgid "No"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:399
+#: src/Admin/Screens/BookingsScreen.php:412
 msgid "Booked"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:417
+#: src/Admin/Screens/BookingsScreen.php:430
 msgid "Send a quote"
 msgstr ""
 
 #. translators: %s: currency code.
-#: src/Admin/Screens/BookingsScreen.php:425
+#: src/Admin/Screens/BookingsScreen.php:438
 #, php-format
 msgid "Price (%s)"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:429
+#: src/Admin/Screens/BookingsScreen.php:442
 msgid "Message"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:431
+#: src/Admin/Screens/BookingsScreen.php:444
 msgid "Send quote with payment link"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:436
+#: src/Admin/Screens/BookingsScreen.php:449
 #: src/Admin/Screens/PaymentsScreen.php:63
 #: src/Admin/Screens/PaymentsScreen.php:108
 #: src/Settings/Settings.php:37
 msgid "Payments"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:439
+#: src/Admin/Screens/BookingsScreen.php:452
 msgid "Internal notes"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:447
+#: src/Admin/Screens/BookingsScreen.php:460
 msgid "Internal note"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:448
+#: src/Admin/Screens/BookingsScreen.php:461
 msgid "Only staff see notes."
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:449
+#: src/Admin/Screens/BookingsScreen.php:462
 msgid "Add note"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:454
+#: src/Admin/Screens/BookingsScreen.php:467
 msgid "Timeline"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:463
+#: src/Admin/Screens/BookingsScreen.php:476
 msgid "Personal data"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:464
+#: src/Admin/Screens/BookingsScreen.php:477
 msgid "Erase this guest’s name, email, phone, requests, hotel and payment screenshots? This cannot be undone."
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:468
+#: src/Admin/Screens/BookingsScreen.php:481
 msgid "Removes the guest’s personal data. The booking, its amounts and dates stay for reports."
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:483
+#: src/Admin/Screens/BookingsScreen.php:487
+msgid "Delete booking"
+msgstr ""
+
+#: src/Admin/Screens/BookingsScreen.php:492
+msgid "For test bookings and mistakes: removes the booking and everything that belongs to it, also from reports. To keep the amounts for reports, cancel the booking or erase the guest data instead."
+msgstr ""
+
+#: src/Admin/Screens/BookingsScreen.php:503
+msgid "Delete this booking permanently? Its trip, payments, payment screenshots, email log and timeline are removed and cannot be restored, and reports will no longer count it. Nobody is emailed."
+msgstr ""
+
+#: src/Admin/Screens/BookingsScreen.php:532
 #: src/Admin/Screens/EmailsScreen.php:49
 #: src/Admin/Screens/EmailsScreen.php:65
 #: src/Settings/Settings.php:38
 msgid "Emails"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:485
+#: src/Admin/Screens/BookingsScreen.php:534
 msgid "No emails yet."
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:493
-#: src/Admin/Screens/BookingsScreen.php:506
+#: src/Admin/Screens/BookingsScreen.php:542
+#: src/Admin/Screens/BookingsScreen.php:555
 msgid "Sent"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:497
+#: src/Admin/Screens/BookingsScreen.php:546
 #: src/Admin/Screens/CouponsScreen.php:94
 #: src/Admin/Screens/OffersScreen.php:114
 #: src/Admin/Screens/PaymentsScreen.php:157
@@ -1326,50 +1370,56 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:506
+#: src/Admin/Screens/BookingsScreen.php:555
 #: src/Admin/Screens/PaymentsScreen.php:526
 #: src/Admin/Screens/ToolsScreen.php:224
 msgid "Failed"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:514
+#: src/Admin/Screens/BookingsScreen.php:563
 msgid "Resend"
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:532
+#: src/Admin/Screens/BookingsScreen.php:581
 msgid "Booking updated."
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:544
+#: src/Admin/Screens/BookingsScreen.php:593
 #: src/Admin/Screens/CalendarScreen.php:66
 msgid "Booking moved. The guest was emailed."
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:556
+#: src/Admin/Screens/BookingsScreen.php:605
 msgid "Quote sent with the payment link."
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:565
+#: src/Admin/Screens/BookingsScreen.php:614
 msgid "Note added."
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:574
+#: src/Admin/Screens/BookingsScreen.php:623
 msgid "Vehicle saved."
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:582
+#. translators: %s: booking reference.
+#: src/Admin/Screens/BookingsScreen.php:640
+#, php-format
+msgid "Booking %s deleted permanently."
+msgstr ""
+
+#: src/Admin/Screens/BookingsScreen.php:649
 msgid "Guest data erased."
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:604
+#: src/Admin/Screens/BookingsScreen.php:671
 msgid "The email could not be sent. Check the site’s mail setup (an SMTP plugin is recommended)."
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:604
+#: src/Admin/Screens/BookingsScreen.php:671
 msgid "Email sent."
 msgstr ""
 
-#: src/Admin/Screens/BookingsScreen.php:612
+#: src/Admin/Screens/BookingsScreen.php:679
 msgid "You do not have permission to export bookings."
 msgstr ""
 
@@ -1434,11 +1484,6 @@ msgstr ""
 #: src/Admin/Screens/CalendarScreen.php:241
 #, php-format
 msgid "%1$d bk · %2$d pax"
-msgstr ""
-
-#: src/Admin/Screens/CalendarScreen.php:249
-#: src/Admin/Screens/PaymentsScreen.php:120
-msgid "Open"
 msgstr ""
 
 #: src/Admin/Screens/CalendarScreen.php:249
@@ -3538,11 +3583,11 @@ msgstr[1] ""
 msgid "about {amount}"
 msgstr ""
 
-#: src/Frontend/Theme.php:115
+#: src/Frontend/Theme.php:153
 msgid "Accent colour and its text (buttons)"
 msgstr ""
 
-#: src/Frontend/Theme.php:116
+#: src/Frontend/Theme.php:154
 msgid "Text colour and panel background"
 msgstr ""
 
@@ -4575,12 +4620,13 @@ msgid "All Tours"
 msgstr ""
 
 #: src/Rest/AdminController.php:248
-#: src/Rest/AdminController.php:351
+#: src/Rest/AdminController.php:365
 #: src/Rest/PaymentsController.php:249
 #: src/Rest/PublicController.php:428
-#: src/Services/BookingActions.php:78
-#: src/Services/BookingActions.php:109
-#: src/Services/BookingActions.php:257
+#: src/Services/BookingActions.php:79
+#: src/Services/BookingActions.php:110
+#: src/Services/BookingActions.php:258
+#: src/Services/BookingActions.php:320
 #: src/Services/PaymentService.php:467
 #: src/Services/PaymentService.php:515
 msgid "Booking not found."
@@ -4598,17 +4644,17 @@ msgstr ""
 msgid "Guest details changed through the REST API."
 msgstr ""
 
-#: src/Rest/AdminController.php:387
+#: src/Rest/AdminController.php:401
 #: src/Rest/PublicController.php:464
 #: src/Services/BookingService.php:63
 msgid "This tour could not be found."
 msgstr ""
 
-#: src/Rest/AdminController.php:392
+#: src/Rest/AdminController.php:406
 msgid "Closed from the calendar"
 msgstr ""
 
-#: src/Rest/AdminController.php:397
+#: src/Rest/AdminController.php:411
 msgid "This date is closed by a date range in the tour’s Booking settings › Rules. Change it there."
 msgstr ""
 
@@ -4642,79 +4688,79 @@ msgstr ""
 msgid "Please complete the security check."
 msgstr ""
 
-#: src/Roles/Capabilities.php:73
+#: src/Roles/Capabilities.php:76
 msgid "Booking manager"
 msgstr ""
 
-#: src/Roles/Capabilities.php:77
+#: src/Roles/Capabilities.php:80
 msgid "Tour guide"
 msgstr ""
 
-#: src/Services/BookingActions.php:81
+#: src/Services/BookingActions.php:82
 msgid "This change is not possible for the booking’s current status."
 msgstr ""
 
-#: src/Services/BookingActions.php:84
+#: src/Services/BookingActions.php:85
 msgid "Confirmed by staff."
 msgstr ""
 
-#: src/Services/BookingActions.php:85
+#: src/Services/BookingActions.php:86
 msgid "Cancelled by staff."
 msgstr ""
 
-#: src/Services/BookingActions.php:86
+#: src/Services/BookingActions.php:87
 msgid "Guest arrived."
 msgstr ""
 
-#: src/Services/BookingActions.php:87
+#: src/Services/BookingActions.php:88
 msgid "Guest did not show up."
 msgstr ""
 
-#: src/Services/BookingActions.php:88
+#: src/Services/BookingActions.php:89
 msgid "Check-in undone."
 msgstr ""
 
-#: src/Services/BookingActions.php:92
+#: src/Services/BookingActions.php:93
 msgid "The booking was changed by someone else. Reload and try again."
 msgstr ""
 
-#: src/Services/BookingActions.php:112
+#: src/Services/BookingActions.php:113
 msgid "Cancelled or completed bookings cannot be moved."
 msgstr ""
 
-#: src/Services/BookingActions.php:116
+#: src/Services/BookingActions.php:117
 msgid "Choose a valid date."
 msgstr ""
 
-#: src/Services/BookingActions.php:127
+#: src/Services/BookingActions.php:128
 msgid "That session does not belong to this tour."
 msgstr ""
 
 #. translators: 1: old date and session, 2: new date and session.
-#: src/Services/BookingActions.php:151
+#: src/Services/BookingActions.php:152
 #, php-format
 msgid "moved from %1$s to %2$s."
 msgstr ""
 
-#: src/Services/BookingActions.php:177
+#: src/Services/BookingActions.php:178
 msgid "Only quote requests can be quoted."
 msgstr ""
 
-#: src/Services/BookingActions.php:183
+#: src/Services/BookingActions.php:184
 msgid "Enter the price."
 msgstr ""
 
 #. translators: %s: quoted price.
-#: src/Services/BookingActions.php:202
+#: src/Services/BookingActions.php:203
 #, php-format
 msgid "Quote sent: %s."
 msgstr ""
 
-#: src/Services/BookingActions.php:238
+#: src/Services/BookingActions.php:239
 msgid "Write a note first."
 msgstr ""
 
-#: src/Services/BookingActions.php:295
+#: src/Services/BookingActions.php:296
 msgid "Guest personal data erased."
 msgstr ""
 

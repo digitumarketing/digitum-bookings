@@ -303,13 +303,27 @@ final class AdminController {
 	}
 
 	/**
-	 * DELETE cancels the booking. Bookings are never deleted, so reports keep their amounts; guest data is
-	 * removed with the privacy eraser or "Erase guest data".
+	 * DELETE cancels the booking, so reports keep its amounts; guest data is removed with the privacy eraser or
+	 * "Erase guest data". `?force=true` deletes it for good (administrators only, 0.9.10).
 	 *
 	 * @param \WP_REST_Request $request Request.
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public function cancel( \WP_REST_Request $request ) {
+		if ( rest_sanitize_boolean( $request['force'] ?? false ) ) {
+			if ( ! current_user_can( Capabilities::DELETE_BOOKINGS ) ) {
+				return new \WP_Error( 'dgb_forbidden', __( 'Only administrators can delete bookings.', 'digitum-bookings' ), array( 'status' => 403 ) );
+			}
+			$booking = ( new BookingRepository() )->find( (int) $request['id'] );
+			$result  = ( new BookingActions( $this->settings ) )->delete( (int) $request['id'], get_current_user_id() );
+			return is_wp_error( $result ) ? $result : rest_ensure_response(
+				array(
+					'deleted'   => true,
+					'id'        => (int) $request['id'],
+					'reference' => (string) ( $booking['reference'] ?? '' ),
+				)
+			);
+		}
 		$booking = ( new BookingRepository() )->find( (int) $request['id'] );
 		if ( $booking && BookingStatus::CANCELLED === $booking['status'] ) {
 			return $this->booking( $request );
