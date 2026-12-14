@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.9.10 (delete bookings)
+## 1.0.1 (delete bookings)
+
+The same code was first released as 0.9.10; it is renumbered 1.0.1.
 
 - **Delete a booking permanently** (administrators only). Use it for test bookings and mistakes; it is available in three places:
   - **Delete permanently** at the bottom of the booking page;

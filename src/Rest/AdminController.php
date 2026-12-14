@@ -304,7 +304,7 @@ final class AdminController {
 
 	/**
 	 * DELETE cancels the booking, so reports keep its amounts; guest data is removed with the privacy eraser or
-	 * "Erase guest data". `?force=true` deletes it for good (administrators only, 0.9.10).
+	 * "Erase guest data". `?force=true` deletes it for good (administrators only, 1.0.1).
 	 *
 	 * @param \WP_REST_Request $request Request.
 	 * @return \WP_REST_Response|\WP_Error
