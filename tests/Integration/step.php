@@ -133,7 +133,7 @@ switch ( $dgb_action ) {
 		break;
 
 	case 'booking_rows':
-		// Rows that belong to one booking id, table by table (0.9.10 delete).
+		// Rows that belong to one booking id, table by table (1.0.1 delete).
 		global $wpdb;
 		foreach ( array( 'bookings' => 'id', 'booking_items' => 'booking_id', 'booking_events' => 'booking_id', 'payments' => 'booking_id', 'payment_proofs' => 'booking_id', 'notifications' => 'booking_id' ) as $dgb_t => $dgb_col ) {
 			$dgb_out['rows'][ $dgb_t ] = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}dgb_{$dgb_t} WHERE {$dgb_col} = %d", (int) $dgb_args['id'] ) ); // phpcs:ignore

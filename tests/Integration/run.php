@@ -2188,7 +2188,7 @@ if ( scenario( 'S' ) ) {
 }
 
 if ( scenario( 'T' ) ) {
-	echo "\nScenario T: delete a booking permanently (0.9.10)\n";
+	echo "\nScenario T: delete a booking permanently (1.0.1)\n";
 	$site = make_site( 'v0910-delete' );
 	copy( __DIR__ . '/fake-gateways.php', "{$site}/wp-content/mu-plugins/fake-gateways.php" );
 	step( $site, 'install' );
@@ -2199,7 +2199,7 @@ if ( scenario( 'T' ) ) {
 	$ip    = 0;
 	$book  = static function ( string $method ) use ( $site, $buggy, $day, &$ip ) {
 		++$ip;
-		$r = step( $site, 'rest', array( 'method' => 'POST', 'route' => 'bookings', 'nonce' => true, 'ip' => '10.9.10.' . $ip, 'body' => array( 'product' => $buggy['id'], 'variant_id' => $buggy['variants']['1 hour'], 'date' => $day, 'session_id' => $buggy['sessions']['Evening'], 'units' => 1, 'payment_method' => $method, 'name' => 'Delete Test', 'email' => 'delete@example.com', 'phone_code' => '+1', 'phone' => '5550111', 'terms' => true ) ) );
+		$r = step( $site, 'rest', array( 'method' => 'POST', 'route' => 'bookings', 'nonce' => true, 'ip' => '11.0.1.' . $ip, 'body' => array( 'product' => $buggy['id'], 'variant_id' => $buggy['variants']['1 hour'], 'date' => $day, 'session_id' => $buggy['sessions']['Evening'], 'units' => 1, 'payment_method' => $method, 'name' => 'Delete Test', 'email' => 'delete@example.com', 'phone_code' => '+1', 'phone' => '5550111', 'terms' => true ) ) );
 		return array( 'reference' => (string) $r['data']['reference'], 'id' => (int) step( $site, 'booking_state', array( 'reference' => $r['data']['reference'] ) )['booking']['id'] );
 	};
 	$keep    = $book( 'arrival' );

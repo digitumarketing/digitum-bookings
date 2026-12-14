@@ -23,7 +23,7 @@ final class Capabilities {
 	public const MANAGE_COUPONS  = 'dgb_manage_coupons';
 	public const VIEW_MANIFEST   = 'dgb_view_manifest';
 	public const CHECK_IN        = 'dgb_check_in';
-	// Deleting a booking for good (0.9.10): administrators only; managers cancel or erase guest data.
+	// Deleting a booking for good (1.0.1): administrators only; managers cancel or erase guest data.
 	public const DELETE_BOOKINGS = 'dgb_delete_bookings';
 
 	/**

@@ -4,7 +4,7 @@ Tags: bookings, tours, activities, reservations, deposits
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.9.10
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,7 +121,7 @@ In wp-content/uploads/dgb-private, outside the Media Library, under random file 
 
 == Changelog ==
 
-= 0.9.10 =
+= 1.0.1 =
 * Administrators can delete bookings permanently (booking page, bookings list and bulk action), for test bookings and mistakes.
 
 = 0.9.9 =
@@ -216,7 +216,7 @@ In wp-content/uploads/dgb-private, outside the Media Library, under random file 
 
 == Upgrade Notice ==
 
-= 0.9.10 =
+= 1.0.1 =
 Bookings can now be deleted permanently by administrators.
 
 = 0.9.9 =
